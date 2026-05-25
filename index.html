@@ -1,365 +1,427 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Senthil Nathan A — VR Portfolio</title>
+
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: #020408; overflow: hidden; }
-canvas#c { display: block; }
-#ui {
-  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-  background: rgba(5,8,16,0.9); border: 1px solid rgba(0,229,255,0.25);
-  backdrop-filter: blur(12px); padding: 10px 24px; border-radius: 40px;
-  display: flex; align-items: center; gap: 16px; z-index: 100;
-  font-family: 'Segoe UI', sans-serif; white-space: nowrap;
-}
-#ui span { color: #546E7A; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
-#vrbtn {
-  background: #00E5FF; color: #050810; border: none; padding: 8px 18px;
-  border-radius: 20px; font-size: 11px; letter-spacing: 2px; font-weight: 700;
-  cursor: pointer; text-transform: uppercase;
-}
-#topbar {
-  position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
-  color: rgba(0,229,255,0.6); font-family: 'Segoe UI', sans-serif;
-  font-size: 11px; letter-spacing: 4px; text-transform: uppercase; pointer-events: none;
-}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#030008;overflow:hidden;font-family:'Courier New',monospace;}
+canvas{display:block;cursor:grab;}
+canvas:active{cursor:grabbing;}
+#hud{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(3,0,8,0.9);border:1px solid rgba(255,0,200,0.3);padding:8px 18px;border-radius:4px;font-size:10px;letter-spacing:3px;color:#660044;text-transform:uppercase;white-space:nowrap;z-index:10;}
+#hud b{color:#FF00C8;cursor:pointer;font-weight:normal;}
+#hud b:hover{color:#fff;}
+#vr-btn{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);background:rgba(3,0,8,0.95);border:1px solid #FF00C8;color:#FF00C8;padding:10px 28px;font-family:'Courier New',monospace;font-size:11px;letter-spacing:4px;text-transform:uppercase;cursor:pointer;z-index:10;display:none;}
+#vr-btn:hover{background:#FF00C8;color:#030008;}
+#vr-status{position:fixed;top:40px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:3px;color:rgba(255,0,200,0.5);text-transform:uppercase;pointer-events:none;z-index:10;display:none;}
+#topbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:5px;color:rgba(255,0,200,0.4);text-transform:uppercase;pointer-events:none;z-index:10;}
+#overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(3,0,8,0.8);}
+#overlay.open{display:flex;}
+#obox{background:#07001A;border:1px solid rgba(255,0,200,0.4);border-left:3px solid #FF00C8;padding:28px 32px;max-width:520px;width:92%;position:relative;max-height:78vh;overflow-y:auto;border-radius:2px;}
+#obox h2{color:#FF00C8;font-size:11px;letter-spacing:5px;text-transform:uppercase;margin-bottom:18px;font-weight:normal;}
+#obox .xbtn{position:absolute;top:14px;right:14px;background:none;border:1px solid rgba(255,0,200,0.3);color:#FF00C8;width:26px;height:26px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;}
+.row{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.rname{font-size:11px;color:#CC99BB;width:88px;flex-shrink:0;letter-spacing:1px;}
+.rtrack{flex:1;height:3px;background:#1A0030;}
+.rfill{height:100%;background:#FF00C8;}
+.rpct{font-size:10px;color:#FF00C8;width:28px;text-align:right;}
+.ecard{border-left:2px solid #FF00C8;padding:12px 14px;margin-bottom:12px;background:rgba(255,0,200,0.04);}
+.ecard h3{font-size:12px;color:#fff;margin-bottom:3px;letter-spacing:1px;}
+.ecard .eco{font-size:10px;color:#FF00C8;margin-bottom:8px;letter-spacing:1px;}
+.ecard li{font-size:10px;color:#886699;line-height:1.9;list-style:none;padding-left:10px;}
+.ecard li::before{content:'> ';color:#FF00C8;}
+.crow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1A0030;}
+.crow:last-child{border:none;}
+.cn{font-size:11px;color:#CC99BB;letter-spacing:1px;}
+.ci{font-size:10px;color:#FF00C8;}
+.edu-r{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid #1A0030;}
+.edu-r:last-child{border:none;}
+.en{font-size:11px;color:#fff;margin-bottom:3px;letter-spacing:1px;}
+.es{font-size:10px;color:#664455;}
+.eg{font-size:20px;color:#FF00C8;font-weight:bold;}
+.tag{display:inline-block;font-size:9px;padding:3px 8px;margin:2px;border:1px solid;letter-spacing:1px;}
+.tc{color:#FF00C8;border-color:rgba(255,0,200,0.3);}
+.td{color:#00FFCC;border-color:rgba(0,255,204,0.3);}
+.te{color:#FF6600;border-color:rgba(255,102,0,0.3);}
 </style>
-</head>
-<body>
-<div id="topbar">SENTHIL NATHAN A  ·  VR PORTFOLIO  ·  DRAG TO ROTATE</div>
-<div id="ui">
-  <span>🖱 Drag / Touch to rotate  ·  Scroll to zoom</span>
-  <button id="vrbtn">🥽 Enter VR</button>
-</div>
+
+<div id="topbar">SENTHIL NATHAN A &nbsp;·&nbsp; CYBERPUNK PORTFOLIO &nbsp;·&nbsp; DRAG TO EXPLORE</div>
 <canvas id="c"></canvas>
+<button id="vr-btn" onclick="enterVR()">[ ENTER VR ]</button>
+<div id="vr-status"></div>
+<div id="hud">
+  EXPLORE: &nbsp;
+  <b onclick="openP('skills')">[ SKILLS ]</b>
+  <b onclick="openP('exp')">[ EXP ]</b>
+  <b onclick="openP('certs')">[ CERTS ]</b>
+  <b onclick="openP('edu')">[ EDU ]</b>
+</div>
+
+<div id="overlay">
+  <div id="obox">
+    <button class="xbtn" onclick="closeP()">X</button>
+    <h2 id="otitle"></h2>
+    <div id="ocontent"></div>
+  </div>
+</div>
+
 <script>
-// ================================================================
-// PURE WEBGL 3D PORTFOLIO — Zero dependencies
-// ================================================================
-const cv = document.getElementById('c');
-const gl = cv.getContext('webgl',{antialias:true}) || cv.getContext('experimental-webgl');
-let W=cv.width=window.innerWidth, H=cv.height=window.innerHeight;
-window.addEventListener('resize',()=>{ W=cv.width=window.innerWidth; H=cv.height=window.innerHeight; gl.viewport(0,0,W,H); });
+const cv=document.getElementById('c');
+const gl=cv.getContext('webgl',{antialias:true,xrCompatible:true});
+let W=cv.width=window.innerWidth,H=cv.height=window.innerHeight;
+window.addEventListener('resize',()=>{W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;gl.viewport(0,0,W,H);});
 
-// ---- SHADER PROGRAMS ----
-function mkProg(vs,fs){
-  function mkS(t,s){ const sh=gl.createShader(t); gl.shaderSource(sh,s); gl.compileShader(sh); return sh; }
-  const p=gl.createProgram();
-  gl.attachShader(p,mkS(gl.VERTEX_SHADER,vs));
-  gl.attachShader(p,mkS(gl.FRAGMENT_SHADER,fs));
-  gl.linkProgram(p); return p;
+// WebXR Setup
+let xrSession=null,xrRefSpace=null,vrActive=false;
+const vrBtn=document.getElementById('vr-btn');
+const vrStatus=document.getElementById('vr-status');
+
+async function initXR(){
+  if(!navigator.xr){vrStatus.textContent='WebXR not supported on this browser';vrStatus.style.display='block';return;}
+  const supported=await navigator.xr.isSessionSupported('immersive-vr').catch(()=>false);
+  if(supported){vrBtn.style.display='block';vrStatus.style.display='block';vrStatus.textContent='VR HEADSET DETECTED — CLICK ENTER VR';}
+  else{vrStatus.style.display='block';vrStatus.textContent='VR not available — open in Meta Browser';}
 }
 
-// Colored geometry
-const pCol = mkProg(
-  `attribute vec3 p;attribute vec4 c;uniform mat4 mvp;varying vec4 vc;
-   void main(){gl_Position=mvp*vec4(p,1.);gl_PointSize=2.5;vc=c;}`,
-  `precision mediump float;varying vec4 vc;void main(){gl_FragColor=vc;}`
-);
+async function enterVR(){
+  if(xrSession){xrSession.end();return;}
+  try{
+    await gl.makeXRCompatible();
+    xrSession=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor'],optionalFeatures:['bounded-floor']});
+    xrRefSpace=await xrSession.requestReferenceSpace('local-floor');
+    const layer=new XRWebGLLayer(xrSession,gl);
+    xrSession.updateRenderState({baseLayer:layer});
+    vrActive=true;
+    vrBtn.textContent='[ EXIT VR ]';
+    vrStatus.textContent='VR ACTIVE — LOOK AROUND THE CYBERPUNK CITY';
+    xrSession.addEventListener('end',()=>{xrSession=null;xrRefSpace=null;vrActive=false;vrBtn.textContent='[ ENTER VR ]';vrStatus.textContent='VR SESSION ENDED';W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;});
+    xrSession.requestAnimationFrame(xrFrame);
+  }catch(e){vrStatus.textContent='VR ERROR: '+e.message;console.error(e);}
+}
 
-// Textured quad
-const pTex = mkProg(
-  `attribute vec3 p;attribute vec2 uv;uniform mat4 mvp;varying vec2 vuv;
-   void main(){gl_Position=mvp*vec4(p,1.);vuv=uv;}`,
-  `precision mediump float;uniform sampler2D tex;varying vec2 vuv;
-   void main(){gl_FragColor=texture2D(tex,vuv);}`
-);
+function xrFrame(t,frame){
+  if(!xrSession)return;
+  xrSession.requestAnimationFrame(xrFrame);
+  const pose=frame.getViewerPose(xrRefSpace);
+  if(!pose)return;
+  const glLayer=xrSession.renderState.baseLayer;
+  gl.bindFramebuffer(gl.FRAMEBUFFER,glLayer.framebuffer);
+  tick+=.005;
+  gl.clearColor(.012,0,.032,1);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  for(const view of pose.views){
+    const vp=glLayer.getViewport(view);
+    gl.viewport(vp.x,vp.y,vp.width,vp.height);
+    const proj=view.projectionMatrix;
+    const vm=view.transform.inverse.matrix;
+    // Build VP from XR matrices
+    const VP=ml(m4(),new Float32Array(proj),new Float32Array(vm));
+    gD(VP,CITY,gl.LINES);
+    gD(VP,PARTS,gl.POINTS);
+    PANELS.forEach((panel,i)=>{
+      const fy=panel.py+Math.sin(tick*panel.fs+i*1.3)*panel.fa;
+      const M=ml(m4(),tr(panel.px,fy,panel.pz),ry(panel.ry));
+      const MVP=ml(m4(),VP,M);
+      panel.draw(MVP);
+    });
+  }
+}
 
-gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-gl.enable(gl.DEPTH_TEST);
+initXR();
 
-// ---- MATH ----
+function mkP(vs,fs){
+  function s(t,src){const sh=gl.createShader(t);gl.shaderSource(sh,src);gl.compileShader(sh);return sh;}
+  const p=gl.createProgram();gl.attachShader(p,s(gl.VERTEX_SHADER,vs));gl.attachShader(p,s(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);return p;
+}
+const pC=mkP(`attribute vec3 p;attribute vec4 c;uniform mat4 m;varying vec4 v;void main(){gl_Position=m*vec4(p,1.);gl_PointSize=2.;v=c;}`,`precision mediump float;varying vec4 v;void main(){gl_FragColor=v;}`);
+const pT=mkP(`attribute vec3 p;attribute vec2 u;uniform mat4 m;varying vec2 vu;void main(){gl_Position=m*vec4(p,1.);vu=u;}`,`precision mediump float;uniform sampler2D t;varying vec2 vu;void main(){gl_FragColor=texture2D(t,vu);}`);
+gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.DEPTH_TEST);
+
 const m4=()=>new Float32Array(16);
-function ident(m){m[0]=m[5]=m[10]=m[15]=1;m[1]=m[2]=m[3]=m[4]=m[6]=m[7]=m[8]=m[9]=m[11]=m[12]=m[13]=m[14]=0;return m;}
-function mul(o,a,b){for(let i=0;i<4;i++)for(let j=0;j<4;j++){o[j*4+i]=0;for(let k=0;k<4;k++)o[j*4+i]+=a[k*4+i]*b[j*4+k];}return o;}
-function persp(m,fov,asp,n,f){const t=1/Math.tan(fov/2);ident(m);m[0]=t/asp;m[5]=t;m[10]=(f+n)/(n-f);m[11]=-1;m[14]=(2*f*n)/(n-f);m[15]=0;return m;}
-function tran(m,x,y,z){const t=m4();ident(t);t[12]=x;t[13]=y;t[14]=z;return mul(m4(),m,t);}
-function ryaw(m,a){const t=m4();ident(t);const c=Math.cos(a),s=Math.sin(a);t[0]=c;t[2]=s;t[8]=-s;t[10]=c;return mul(m4(),m,t);}
-function rpitch(m,a){const t=m4();ident(t);const c=Math.cos(a),s=Math.sin(a);t[5]=c;t[6]=-s;t[9]=s;t[10]=c;return mul(m4(),m,t);}
+function id(m){m[0]=m[5]=m[10]=m[15]=1;m[1]=m[2]=m[3]=m[4]=m[6]=m[7]=m[8]=m[9]=m[11]=m[12]=m[13]=m[14]=0;return m;}
+function ml(o,a,b){for(let i=0;i<4;i++)for(let j=0;j<4;j++){o[j*4+i]=0;for(let k=0;k<4;k++)o[j*4+i]+=a[k*4+i]*b[j*4+k];}return o;}
+function pr(m,fv,as,n,f){const t=1/Math.tan(fv/2);id(m);m[0]=t/as;m[5]=t;m[10]=(f+n)/(n-f);m[11]=-1;m[14]=(2*f*n)/(n-f);m[15]=0;return m;}
+function tr(x,y,z){const m=m4();id(m);m[12]=x;m[13]=y;m[14]=z;return m;}
+function ry(a){const m=m4();id(m);const c=Math.cos(a),s=Math.sin(a);m[0]=c;m[2]=s;m[8]=-s;m[10]=c;return m;}
+function rx(a){const m=m4();id(m);const c=Math.cos(a),s=Math.sin(a);m[5]=c;m[6]=-s;m[9]=s;m[10]=c;return m;}
 
-// ---- DRAW HELPERS ----
-function drawGeo(mvp, verts, mode){
-  gl.useProgram(pCol);
-  const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);
-  const ap=gl.getAttribLocation(pCol,'p'); const ac=gl.getAttribLocation(pCol,'c');
-  gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap,3,gl.FLOAT,false,28,0);
-  gl.enableVertexAttribArray(ac); gl.vertexAttribPointer(ac,4,gl.FLOAT,false,28,12);
-  gl.uniformMatrix4fv(gl.getUniformLocation(pCol,'mvp'),false,mvp);
-  gl.drawArrays(mode,0,verts.length/7); gl.deleteBuffer(buf);
+function gD(mvp,verts,mode){
+  gl.useProgram(pC);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);
+  const ap=gl.getAttribLocation(pC,'p'),ac=gl.getAttribLocation(pC,'c');
+  gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,28,0);
+  gl.enableVertexAttribArray(ac);gl.vertexAttribPointer(ac,4,gl.FLOAT,false,28,12);
+  gl.uniformMatrix4fv(gl.getUniformLocation(pC,'m'),false,mvp);
+  gl.drawArrays(mode,0,verts.length/7);gl.deleteBuffer(b);
 }
-
-function drawTex(mvp, tex, x,y,z,w,h){
-  gl.useProgram(pTex);
-  const verts=new Float32Array([
-    x-w/2,y-h/2,z, 0,1,  x+w/2,y-h/2,z, 1,1,  x+w/2,y+h/2,z, 1,0,
-    x-w/2,y-h/2,z, 0,1,  x+w/2,y+h/2,z, 1,0,  x-w/2,y+h/2,z, 0,0,
-  ]);
-  const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);
-  const ap=gl.getAttribLocation(pTex,'p'); const au=gl.getAttribLocation(pTex,'uv');
-  gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap,3,gl.FLOAT,false,20,0);
-  gl.enableVertexAttribArray(au); gl.vertexAttribPointer(au,2,gl.FLOAT,false,20,12);
-  gl.uniformMatrix4fv(gl.getUniformLocation(pTex,'mvp'),false,mvp);
-  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,tex);
-  gl.uniform1i(gl.getUniformLocation(pTex,'tex'),0);
-  gl.drawArrays(gl.TRIANGLES,0,6); gl.deleteBuffer(buf);
+function gT(mvp,tex,x,y,z,w,h){
+  gl.useProgram(pT);
+  const v=new Float32Array([x-w/2,y-h/2,z,0,1,x+w/2,y-h/2,z,1,1,x+w/2,y+h/2,z,1,0,x-w/2,y-h/2,z,0,1,x+w/2,y+h/2,z,1,0,x-w/2,y+h/2,z,0,0]);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);
+  const ap=gl.getAttribLocation(pT,'p'),au=gl.getAttribLocation(pT,'u');
+  gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,20,0);
+  gl.enableVertexAttribArray(au);gl.vertexAttribPointer(au,2,gl.FLOAT,false,20,12);
+  gl.uniformMatrix4fv(gl.getUniformLocation(pT,'m'),false,mvp);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(gl.getUniformLocation(pT,'t'),0);
+  gl.drawArrays(gl.TRIANGLES,0,6);gl.deleteBuffer(b);
 }
 
-// ---- GEOMETRY BUILDERS ----
-function rect(x,y,z,w,h,r,g,b,a){
-  return new Float32Array([
-    x-w/2,y-h/2,z,r,g,b,a, x+w/2,y-h/2,z,r,g,b,a, x+w/2,y+h/2,z,r,g,b,a,
-    x-w/2,y-h/2,z,r,g,b,a, x+w/2,y+h/2,z,r,g,b,a, x-w/2,y+h/2,z,r,g,b,a,
-  ]);
-}
-function border(x,y,z,w,h,r,g,b,a,lw=0.022){
-  const t=[]; const add=(ax,ay,aw,ah)=>{const f=new Float32Array([ax-aw/2,ay-ah/2,z,r,g,b,a,ax+aw/2,ay-ah/2,z,r,g,b,a,ax+aw/2,ay+ah/2,z,r,g,b,a,ax-aw/2,ay-ah/2,z,r,g,b,a,ax+aw/2,ay+ah/2,z,r,g,b,a,ax-aw/2,ay+ah/2,z,r,g,b,a]);t.push(...f);};
-  add(x,y+h/2-lw/2,w,lw); add(x,y-h/2+lw/2,w,lw); add(x-w/2+lw/2,y,lw,h); add(x+w/2-lw/2,y,lw,h);
-  return new Float32Array(t);
-}
-function bar(x,y,z,fw,pct,r,g,b){
-  const fw2=fw*pct;
-  return new Float32Array([
-    x-fw/2,y-.022,z,.04,.09,.14,.9, x+fw/2,y-.022,z,.04,.09,.14,.9, x+fw/2,y+.022,z,.04,.09,.14,.9,
-    x-fw/2,y-.022,z,.04,.09,.14,.9, x+fw/2,y+.022,z,.04,.09,.14,.9, x-fw/2,y+.022,z,.04,.09,.14,.9,
-    x-fw/2,y-.022,z+.001,r,g,b,.9, x-fw/2+fw2,y-.022,z+.001,r,g,b,.9, x-fw/2+fw2,y+.022,z+.001,r,g,b,.9,
-    x-fw/2,y-.022,z+.001,r,g,b,.9, x-fw/2+fw2,y+.022,z+.001,r,g,b,.9, x-fw/2,y+.022,z+.001,r,g,b,.9,
-  ]);
-}
-function stars(n=400){
-  const v=[];
-  for(let i=0;i<n;i++){
-    const th=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1), r=28+Math.random()*18;
-    v.push(r*Math.sin(ph)*Math.cos(th),r*Math.sin(ph)*Math.sin(th),r*Math.cos(ph),
-      .5+Math.random()*.5,.7+Math.random()*.3,1,.2+Math.random()*.8);
-  }
-  return new Float32Array(v);
-}
-function grid(sz=22,st=2.5){
-  const v=[];
-  for(let i=-sz;i<=sz;i+=st){
-    v.push(i,-1.8,-sz,0,.55,1,.07,i,-1.8,sz,0,.55,1,.07);
-    v.push(-sz,-1.8,i,0,.55,1,.07,sz,-1.8,i,0,.55,1,.07);
-  }
-  return new Float32Array(v);
-}
-function ring(rad,seg,y,col,a){
-  const v=[];
-  for(let i=0;i<=seg;i++){const t=i/seg*Math.PI*2;v.push(rad*Math.cos(t),y,rad*Math.sin(t),...col,a);}
-  return new Float32Array(v);
-}
-function octa(s,col,a){
-  const pts=[[0,s,0],[s,0,0],[0,0,s],[-s,0,0],[0,0,-s],[0,-s,0]];
-  const edges=[[0,1],[0,2],[0,3],[0,4],[1,2],[2,3],[3,4],[4,1],[5,1],[5,2],[5,3],[5,4]];
-  const v=[];
-  edges.forEach(([a2,b])=>{v.push(...pts[a2],...col,a,...pts[b],...col,a);});
-  return new Float32Array(v);
-}
-
-// ---- TEXTURE FACTORY ----
-function mkTex(lines, fs=22, fc='#fff', fw=512, fh=200, align='center'){
-  const c=document.createElement('canvas'); c.width=fw; c.height=fh;
-  const x=c.getContext('2d');
-  x.clearRect(0,0,fw,fh);
-  x.font=`${fs}px 'Segoe UI',Arial,sans-serif`;
-  x.fillStyle=fc; x.textAlign=align; x.textBaseline='middle';
-  const lh=fs*1.45, tot=lines.length*lh, sy=(fh-tot)/2+lh/2;
-  lines.forEach((l,i)=>x.fillText(l, align==='center'?fw/2:align==='left'?18:fw-18, sy+i*lh));
-  const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t);
+function mkTex(lines,fs,fc,fw,fh,al='center',sub){
+  const c=document.createElement('canvas');c.width=fw;c.height=fh;
+  const x=c.getContext('2d');x.clearRect(0,0,fw,fh);
+  if(sub){x.strokeStyle=fc;x.lineWidth=1;x.strokeRect(0,0,fw,fh);}
+  x.font=`${fs}px 'Courier New',monospace`;x.fillStyle=fc;x.textAlign=al;x.textBaseline='middle';
+  const lh=fs*1.5,tot=lines.length*lh,sy=(fh-tot)/2+lh/2;
+  lines.forEach((l,i)=>x.fillText(l,al==='center'?fw/2:al==='left'?16:fw-16,sy+i*lh));
+  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   return t;
 }
-function mkTexB(lines,fs,fc,fw,fh,align){const t=mkTex(lines,fs,fc,fw,fh,align);return t;}
 
-// ---- PRE-BAKE TEXTURES ----
-const T={};
-// HERO
-T.hn=mkTex(['SENTHIL NATHAN A'],58,'#fff',900,110);
-T.ht=mkTex(['CORPORATE TRAINER  ·  MECHANICAL ENGINEER'],22,'#00E5FF',900,60);
-T.hs=mkTex(['CAD/CAM  ·  Automotive Design  ·  Cloud Tech  ·  Pondicherry, Tamil Nadu'],18,'#546E7A',900,52);
-T.hst=mkTex(['7+ Years     15+ Tools Taught     5 Certifications     2 Job Roles'],20,'#00E5FF',900,52);
-// SKILLS
-T.stit=mkTex(['POWER SKILLS'],34,'#00E5FF',512,72);
-const SKS=[['SolidWorks',0.92],['AutoCAD',0.90],['CATIA V5',0.88],['Fusion 360',0.78],['Creo',0.75],['Inventor',0.72],['Photoshop',0.70],['AWS Cloud',0.68],['Excel',0.82]];
-T.skl=SKS.map(([n])=>mkTex([n],20,'#E0F7FA',300,44,'left'));
-T.skp=SKS.map(([,p])=>mkTex([Math.round(p*100)+'%'],20,'#00E5FF',80,44));
-// EXP
-T.etit=mkTex(['WORK EXPERIENCE'],34,'#00E5FF',512,72);
-T.er1=mkTex(['Corporate Trainer — CAD/CAM & Design Software'],24,'#fff',700,58);
-T.ec1=mkTex(['Institute of Industrial Design & Corporate Training, Pondicherry  ·  7 Years'],18,'#00E5FF',700,48);
-T.ed1=mkTex(['SolidWorks · CATIA V5 · AutoCAD · Creo · Fusion 360 · Inventor','AWS Cloud · IoT · Android Studio · Photoshop · Excel · BIW Design'],18,'#78909C',700,80,'left');
-T.er2=mkTex(['Junior Engineer — AutoCAD Structural Drafting'],24,'#fff',700,58);
-T.ec2=mkTex(['ASE Structure Design Pvt. Ltd., Chennai  ·  Feb 2021 – Jul 2022'],18,'#00E5FF',700,48);
-T.ed2=mkTex(['Telecom tower site drawings · Structural modifications','Radiation zone analysis for telecom sites'],18,'#78909C',700,80,'left');
-// CERTS
-T.ctit=mkTex(['CERTIFICATIONS'],34,'#00E5FF',512,72);
-const CERTS=[['Proficient in SolidWorks','Dassault Systemes · 2022'],['Proficient in Revit BIM','Autodesk · 2026'],['Proficient in Revit MEP','Autodesk · 2022'],['Master in Auto Body Design','Dassault / Autodesk · 2022'],['AWS Academy Cloud Foundations','Amazon Web Services · 2025'],['AutoCAD Certified Professional','Autodesk · Global']];
-T.cn=CERTS.map(([n])=>mkTex([n],20,'#E0F7FA',600,44,'left'));
-T.ci=CERTS.map(([,i])=>mkTex([i],17,'#00B8D4',600,38,'left'));
-// EDUCATION
-T.edtit=mkTex(['EDUCATION & CONTACT'],34,'#00E5FF',600,72);
-T.edu=[
-  mkTex(['B.E. Mechanical Engineering'],22,'#fff',640,50),
-  mkTex(['Kings College of Engineering, Thanjavur  ·  Anna University  ·  CGPA 6.40  ·  2017'],17,'#78909C',700,44),
-  mkTex(['Higher Secondary (XII)'],22,'#fff',640,50),
-  mkTex(['Sowdambikaa Mat. Hr. Sec. School, Thuraiyur  ·  State Board  ·  68%  ·  2013'],17,'#78909C',700,44),
-  mkTex(['Secondary (X)'],22,'#fff',640,50),
-  mkTex(['Govt. Boys Hr. Sec. School, Aranthangi  ·  State Board  ·  66%  ·  2010'],17,'#78909C',700,44),
-];
-T.cont=mkTex(['✉  senthilnathan148@gmail.com   ·   📞  +91 8220455877','🔗  linkedin.com/in/Senthil-nathan   ·   📍  Pondicherry, Tamil Nadu'],18,'#00E5FF',700,72);
-// TRAINING
-T.trtit=mkTex(['TRAINING FOCUS'],34,'#00E5FF',600,72);
-T.tr=[
-  mkTex(['CAD/CAM:  SolidWorks  ·  CATIA V5  ·  AutoCAD  ·  Creo  ·  Fusion 360  ·  Inventor'],20,'#E0F7FA',1000,52),
-  mkTex(['Design:  Body In White  ·  Reverse Engineering  ·  Clay Modelling  ·  Alias Surface  ·  Digital Sketching'],20,'#80CBC4',1000,52),
-  mkTex(['Cloud & Tech:  AWS Cloud  ·  IoT  ·  Android Studio   |   Productivity:  Adobe Photoshop  ·  Excel Expert'],20,'#CE93D8',1000,52),
-];
+function RC(x,y,z,w,h,r,g,b,a){return new Float32Array([x-w/2,y-h/2,z,r,g,b,a,x+w/2,y-h/2,z,r,g,b,a,x+w/2,y+h/2,z,r,g,b,a,x-w/2,y-h/2,z,r,g,b,a,x+w/2,y+h/2,z,r,g,b,a,x-w/2,y+h/2,z,r,g,b,a]);}
+function BDR(x,y,z,w,h,r,g,b,a,lw=0.025){
+  const t=[];const add=(ax,ay,aw,ah)=>{const f=RC(ax,ay,z,aw,ah,r,g,b,a);t.push(...f);};
+  add(x,y+h/2-lw/2,w,lw);add(x,y-h/2+lw/2,w,lw);add(x-w/2+lw/2,y,lw,h);add(x+w/2-lw/2,y,lw,h);
+  return new Float32Array(t);
+}
+function BAR(x,y,z,fw,pct,r,g,b){
+  return new Float32Array([
+    x-fw/2,y-.018,z,.04,.0,.1,.9,x+fw/2,y-.018,z,.04,0,.1,.9,x+fw/2,y+.018,z,.04,0,.1,.9,
+    x-fw/2,y-.018,z,.04,0,.1,.9,x+fw/2,y+.018,z,.04,0,.1,.9,x-fw/2,y+.018,z,.04,0,.1,.9,
+    x-fw/2,y-.018,z+.001,r,g,b,.95,x-fw/2+fw*pct,y-.018,z+.001,r,g,b,.95,x-fw/2+fw*pct,y+.018,z+.001,r,g,b,.95,
+    x-fw/2,y-.018,z+.001,r,g,b,.95,x-fw/2+fw*pct,y+.018,z+.001,r,g,b,.95,x-fw/2,y+.018,z+.001,r,g,b,.95,
+  ]);
+}
 
-// ---- STATIC GEOMETRY ----
-const ST = stars(500);
-const GR = grid();
-const R1 = ring(11,90,-1.5,[0,.7,1],.12);
-const R2 = ring(8,90,-1.5,[0,.55,.83],.10);
-const R3 = ring(16,90,-1.5,[0,.5,.7],.08);
-const OC = octa(1.4,[0,.9,1],.3);
-const OC2= octa(1.0,[0,.7,.9],.22);
+function mkCity(){
+  const v=[];
+  const bldgs=[
+    [-18,0,-20,1.2,8,.5],[-16,0,-18,.8,6,.4],[-14,0,-22,1.5,12,.6],[-12,0,-19,1,5,.3],
+    [-10,0,-21,1.8,15,.7],[-8,0,-18,.9,7,.4],[-6,0,-20,1.3,10,.5],[-4,0,-19,.7,4,.3],
+    [14,0,-20,1.2,9,.5],[16,0,-18,.8,5,.4],[18,0,-22,1.5,13,.6],[12,0,-21,1,6,.3],
+    [10,0,-20,1.8,14,.7],[8,0,-18,.9,8,.4],[6,0,-19,1.3,11,.5],[4,0,-21,.7,5,.3],
+    [-22,0,-15,.6,6,.3],[-24,0,-17,1,8,.4],[22,0,-15,.6,7,.3],[24,0,-17,1,9,.4],
+    [-20,0,-10,.8,5,.3],[20,0,-10,.8,6,.3],
+    [-3,0,-15,.6,3,.2],[0,0,-16,.5,4,.2],[3,0,-15,.6,3,.2],
+  ];
+  bldgs.forEach(([bx,by,bz,bw,bh,bd])=>{
+    const pr=Math.random(),pg=Math.random()*0.05,pb=Math.random()*0.6+0.2;
+    const wr=1,wg=0,wb=0.78;
+    const fl=Math.floor(bh);
+    v.push(...RC(bx,by+bh/2,bz,bw,bh,.03,.01,.08,.95));
+    v.push(...BDR(bx,by+bh/2,bz+.01,bw,bh,wr,wg,wb,.25,.015));
+    for(let wi=0;wi<fl;wi++){
+      if(Math.random()>.4){
+        const wy=by+wi*(bh/fl)+.3;
+        v.push(...RC(bx-.2,wy,bz+.015,.25,.18,Math.random()>.5?1:wr,Math.random()>.5?.8:wg,Math.random()>.5?0:wb,.6+(Math.random()*.4)));
+      }
+    }
+    v.push(...RC(bx,by+bh+.06,bz+.01,bw,.12,wr,wg,wb,.9));
+  });
 
-// ---- CAMERA ----
-let yaw=0.3, pitch=0.1, dist=8, drag=false, lx=0,ly=0, lastAct=Date.now();
-cv.addEventListener('mousedown',e=>{drag=true;lx=e.clientX;ly=e.clientY;lastAct=Date.now();});
-cv.addEventListener('mouseup',()=>drag=false);
-cv.addEventListener('mousemove',e=>{
-  if(!drag)return; yaw-=(e.clientX-lx)*.005; pitch-=(e.clientY-ly)*.004;
-  pitch=Math.max(-.7,Math.min(.6,pitch)); lx=e.clientX;ly=e.clientY; lastAct=Date.now();
-});
-cv.addEventListener('wheel',e=>{dist=Math.max(3,Math.min(20,dist+e.deltaY*.012)); lastAct=Date.now();});
-cv.addEventListener('touchstart',e=>{drag=true;lx=e.touches[0].clientX;ly=e.touches[0].clientY;lastAct=Date.now();},{passive:true});
-cv.addEventListener('touchend',()=>drag=false);
-cv.addEventListener('touchmove',e=>{
-  if(!drag)return; yaw-=(e.touches[0].clientX-lx)*.005; pitch-=(e.touches[0].clientY-ly)*.004;
-  pitch=Math.max(-.7,Math.min(.6,pitch)); lx=e.touches[0].clientX;ly=e.touches[0].clientY; lastAct=Date.now();
-},{passive:true});
+  for(let i=-30;i<=30;i+=3){
+    v.push(i,-2,-30,1,0,.78,.07,i,-2,8,1,0,.78,.07);
+    v.push(i,-2,-30,0,1,.78,.04,i,-2,8,0,1,.78,.04);
+  }
+  for(let z=-30;z<=8;z+=3){
+    v.push(-30,-2,z,1,0,.78,.07,30,-2,z,1,0,.78,.07);
+    v.push(-30,-2,z,0,1,.78,.04,30,-2,z,0,1,.78,.04);
+  }
+  v.push(-30,-2,-30,1,0,.78,.15,30,-2,-30,1,0,.78,.15,-30,-2,8,1,0,.78,.15,30,-2,8,1,0,.78,.15);
+  v.push(-30,-2,-30,1,0,.78,.15,-30,-2,8,1,0,.78,.15,30,-2,-30,1,0,.78,.15,30,-2,8,1,0,.78,.15);
 
-// ---- RENDER LOOP ----
-let t=0;
-function frame(){
-  t+=.006;
-  gl.clearColor(.008,.016,.031,1);
-  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  gl.viewport(0,0,W,H);
-
-  if(Date.now()-lastAct>2500) yaw+=.003;
-
-  const proj=persp(m4(),Math.PI/3,W/H,.1,200);
-  let V=ident(m4()); V=tran(V,0,0,-dist); V=rpitch(V,pitch); V=ryaw(V,yaw);
-  const VP=mul(m4(),proj,V);
-
-  // stars + env
-  drawGeo(VP,ST,gl.POINTS);
-  drawGeo(VP,GR,gl.LINES);
-  drawGeo(VP,R1,gl.LINE_STRIP);
-  drawGeo(VP,R2,gl.LINE_STRIP);
-  drawGeo(VP,R3,gl.LINE_STRIP);
-
-  // floating octahedrons
-  const m1=mul(m4(),tran(m4(),-13,5,-10),mul(m4(),mul(m4(),ident(m4()),rpitch(m4(),t*.7)),ryaw(m4(),t)));
-  drawGeo(mul(m4(),VP,m1),OC,gl.LINES);
-  const m2=mul(m4(),tran(m4(),13,-2,-8),mul(m4(),rpitch(m4(),t),ryaw(m4(),t*.6)));
-  drawGeo(mul(m4(),VP,m2),OC2,gl.LINES);
-
-  // -------- PANELS --------
-  function panel(px,py,pz,ry, pw,ph, floatAmp, floatSpd, drawFn){
-    const fy = py+Math.sin(t*floatSpd)*floatAmp;
-    let M=ident(m4()); M=tran(M,px,fy,pz); M=ryaw(M,ry);
-    const MVP=mul(m4(),VP,M);
-    // bg
-    drawGeo(MVP,new Float32Array([...rect(0,0,-.005,pw+.06,ph+.06,.05,.08,.13,.95),...rect(0,0,0,pw,ph,.02,.03,.06,.96)]),gl.TRIANGLES);
-    // border
-    drawGeo(MVP,border(0,0,.005,pw,ph,0,.9,1,.45),gl.TRIANGLES);
-    drawFn(MVP);
+  for(let i=0;i<80;i++){
+    const t=Math.random()*Math.PI*2,r=8+Math.random()*22,ry2=Math.random()>0.5?Math.random()*4-2:-2+Math.random()*2;
+    v.push(r*Math.cos(t),ry2,r*Math.sin(t)-10,1,0,.78,.4+Math.random()*.6);
   }
 
-  // ── HERO ────────────────────────────────────────────────
-  panel(0,.6,-6,0, 5.8,3.0, .15,.7, mvp=>{
-    drawTex(mvp,T.hn, 0,.95,.01, 5.5,.7);
-    drawTex(mvp,T.ht, 0,.38,.01, 5.2,.38);
-    drawTex(mvp,T.hs, 0,-.06,.01, 5.0,.33);
-    drawGeo(mvp,rect(0,-.35,.01,3.6,.007,0,.9,1,.55),gl.TRIANGLES);
-    drawTex(mvp,T.hst,0,-.72,.01, 5.0,.34);
-  });
+  for(let i=0;i<120;i++){
+    const sz=5+Math.random()*25;
+    v.push(Math.cos(Math.random()*6.28)*sz,Math.random()*6-1,Math.sin(Math.random()*6.28)*sz-5,1,0,.4+Math.random()*.3,.15+Math.random()*.25);
+  }
 
-  // ── SKILLS ──────────────────────────────────────────────
-  panel(-5.8,.5,-1.5, Math.PI*.33, 3.6,5.4, .18,.65, mvp=>{
-    drawTex(mvp,T.stit,0,2.3,.01,3.3,.5);
-    drawGeo(mvp,rect(0,1.98,.01,2.6,.006,0,.9,1,.5),gl.TRIANGLES);
-    SKS.forEach(([,pct],i)=>{
-      const iy=1.63-i*.52;
-      drawTex(mvp,T.skl[i],-0.6,iy,.01,1.5,.33);
-      drawGeo(mvp,bar(.5,iy,.01,1.6,pct,0,.9,1),gl.TRIANGLES);
-      drawTex(mvp,T.skp[i],1.52,iy,.01,.38,.33);
-    });
+  const poles=[[-6,-2,-5],[-6,-2,0],[-6,-2,5],[6,-2,-5],[6,-2,0],[6,-2,5]];
+  poles.forEach(([px,py,pz])=>{
+    v.push(px,py,pz,1,0,.78,.5,px,py+4,pz,1,0,.78,.5);
+    v.push(px,py+4,pz,1,0,.78,.7,px+.8,py+4,pz,1,0,.78,.7);
+    v.push(px+.8,py+4,pz,1,0,.78,.3,px+.8,py+3,pz,.8,0,.3,.8);
   });
+  return new Float32Array(v);
+}
 
-  // ── EXPERIENCE ──────────────────────────────────────────
-  panel(5.8,.5,-1.5, -Math.PI*.33, 4.2,5.4, .14,.75, mvp=>{
-    drawTex(mvp,T.etit,0,2.3,.01,3.8,.5);
-    drawGeo(mvp,rect(0,1.98,.01,3.2,.006,0,.9,1,.5),gl.TRIANGLES);
-    drawTex(mvp,T.er1,0,1.58,.01,4.0,.42);
-    drawTex(mvp,T.ec1,0,1.15,.01,4.0,.36);
-    drawTex(mvp,T.ed1,0,.65,.01,3.9,.55);
-    drawGeo(mvp,rect(0,.26,.01,3.6,.005,0,.9,1,.3),gl.TRIANGLES);
-    drawTex(mvp,T.er2,0,-.22,.01,4.0,.42);
-    drawTex(mvp,T.ec2,0,-.65,.01,4.0,.36);
-    drawTex(mvp,T.ed2,0,-1.15,.01,3.9,.55);
+function mkParticles(n=200){
+  const v=[];
+  for(let i=0;i<n;i++){
+    const t=Math.random()*Math.PI*2,r=2+Math.random()*28,h=Math.random()*15;
+    const bright=Math.random();
+    const r2=bright>.7?1:0,g2=bright>.7?0:0,b2=bright>.7?.78:Math.random()>.5?.6:.3;
+    v.push(r*Math.cos(t),h,r*Math.sin(t)-5,r2,g2,b2,.3+Math.random()*.7);
+  }
+  return new Float32Array(v);
+}
+
+const CITY=mkCity(),PARTS=mkParticles(250);
+
+const T={};
+T.hn=mkTex(['> SENTHIL NATHAN A'],44,'#FF00C8',900,90);
+T.ht=mkTex(['CORPORATE TRAINER  //  MECHANICAL ENGINEER'],18,'#FF00C8',900,46);
+T.hs=mkTex(['CAD/CAM  ·  Automotive Design  ·  Cloud Tech'],15,'#884466',900,40);
+T.hst=mkTex(['7+ YRS  //  15+ TOOLS  //  5 CERTS  //  2 ROLES'],16,'#FF00C8',900,40);
+T.hc=mkTex(['[ CLICK ANY PANEL ]'],13,'rgba(255,0,200,0.45)',400,32);
+T.stit=mkTex(['> POWER_SKILLS.exe'],26,'#FF00C8',460,58);
+const SKS=[['SolidWorks',0.92],['AutoCAD',0.90],['CATIA V5',0.88],['Fusion 360',0.78],['Creo',0.75],['Inventor',0.72],['Photoshop',0.70],['AWS Cloud',0.68],['Excel',0.82]];
+T.skl=SKS.map(([n])=>mkTex(['> '+n],17,'#CC99BB',280,40,'left'));
+T.skp=SKS.map(([,p])=>mkTex([Math.round(p*100)+'%'],17,'#FF00C8',70,40));
+T.etit=mkTex(['> WORK_EXP.log'],26,'#FF00C8',440,58);
+T.er1=mkTex(['CORPORATE TRAINER // CAD/CAM'],20,'#ffffff',700,48);
+T.ec1=mkTex(['Institute of Industrial Design  ·  Pondicherry  ·  7 YRS'],15,'#FF00C8',700,40);
+T.er2=mkTex(['JUNIOR ENGINEER // AUTOCAD STRUCTURAL'],20,'#ffffff',700,48);
+T.ec2=mkTex(['ASE Structure Design, Chennai  ·  Feb2021-Jul2022'],15,'#FF00C8',700,40);
+T.ctit=mkTex(['> CERTS.dat'],26,'#FF00C8',380,58);
+const CERTS=[['Proficient in SolidWorks','Dassault Systemes · 2022'],['Proficient in Revit BIM','Autodesk · 2026'],['Proficient in Revit MEP','Autodesk · 2022'],['Master in Auto Body Design','Dassault/Autodesk · 2022'],['AWS Academy Cloud Foundations','Amazon · 2025'],['AutoCAD Certified Professional','Autodesk · Global']];
+T.cn=CERTS.map(([n])=>mkTex(['> '+n],16,'#CC99BB',580,38,'left'));
+T.ci=CERTS.map(([,i])=>mkTex([i],13,'#FF00C8',580,32,'left'));
+T.edtit=mkTex(['> EDU_CONTACT.sys'],26,'#FF00C8',500,58);
+T.trtit=mkTex(['> TRAINING_MODULES.cfg'],24,'#FF00C8',600,54);
+T.tr=[
+  mkTex(['CAD/CAM:  SolidWorks  ·  CATIA V5  ·  AutoCAD  ·  Creo  ·  Fusion 360  ·  Inventor'],17,'#E0F7FA',1000,46),
+  mkTex(['DESIGN:  Body In White  ·  Reverse Eng.  ·  Clay Modelling  ·  Alias  ·  Digital Sketch'],17,'#00FFCC',1000,46),
+  mkTex(['CLOUD & TECH:  AWS Cloud  ·  IoT  ·  Android Studio  ·  Photoshop  ·  Excel Expert'],17,'#FF6600',1000,46),
+];
+
+let yaw=0.2,pitch=0.06,dist=9,drag=false,lx=0,ly=0,lastAct=Date.now();
+cv.addEventListener('mousedown',e=>{drag=true;lx=e.clientX;ly=e.clientY;lastAct=Date.now();});
+window.addEventListener('mouseup',()=>drag=false);
+window.addEventListener('mousemove',e=>{if(!drag)return;yaw-=(e.clientX-lx)*.005;pitch-=(e.clientY-ly)*.004;pitch=Math.max(-.5,Math.min(.45,pitch));lx=e.clientX;ly=e.clientY;lastAct=Date.now();});
+cv.addEventListener('wheel',e=>{dist=Math.max(3,Math.min(18,dist+e.deltaY*.01));lastAct=Date.now();},{passive:true});
+cv.addEventListener('touchstart',e=>{drag=true;lx=e.touches[0].clientX;ly=e.touches[0].clientY;lastAct=Date.now();},{passive:true});
+window.addEventListener('touchend',()=>drag=false);
+window.addEventListener('touchmove',e=>{if(!drag)return;yaw-=(e.touches[0].clientX-lx)*.005;pitch-=(e.touches[0].clientY-ly)*.004;pitch=Math.max(-.5,Math.min(.45,pitch));lx=e.touches[0].clientX;ly=e.touches[0].clientY;lastAct=Date.now();},{passive:true});
+
+const PANELS=[
+  {id:'hero',px:0,py:.8,pz:-6,ry:0,pw:6,ph:3,fa:.1,fs:.6,
+    draw(mvp){
+      gD(mvp,RC(0,0,-.01,6.1,3.1,1,0,.78,.06),gl.TRIANGLES);
+      gD(mvp,RC(0,0,0,6,3,.03,0,.07,.97),gl.TRIANGLES);
+      gD(mvp,BDR(0,0,.005,6,3,1,0,.78,.5,.03),gl.TRIANGLES);
+      gD(mvp,RC(0,1.1,.01,5.5,.002,1,0,.78,.4),gl.TRIANGLES);
+      gT(mvp,T.hn,0,.88,.01,5.8,.65);
+      gT(mvp,T.ht,0,.32,.01,5.5,.37);
+      gT(mvp,T.hs,0,-.1,.01,5.2,.33);
+      gD(mvp,RC(0,-.4,.01,4,.002,1,0,.78,.3),gl.TRIANGLES);
+      gT(mvp,T.hst,0,-.7,.01,5,.33);
+      gT(mvp,T.hc,0,-1.18,.01,3.2,.28);
+    }
+  },
+  {id:'skills',px:-7,py:.8,pz:-.5,ry:Math.PI*.3,pw:3.8,ph:5.6,fa:.15,fs:.58,
+    draw(mvp){
+      gD(mvp,RC(0,0,0,3.8,5.6,.03,0,.07,.97),gl.TRIANGLES);
+      gD(mvp,BDR(0,0,.005,3.8,5.6,1,0,.78,.45,.025),gl.TRIANGLES);
+      gT(mvp,T.stit,0,2.4,.01,3.5,.46);
+      gD(mvp,RC(0,2.1,.01,3,.002,1,0,.78,.4),gl.TRIANGLES);
+      SKS.forEach(([,pct],i)=>{const iy=1.75-i*.48;gT(mvp,T.skl[i],-.72,iy,.01,1.5,.32);gD(mvp,BAR(.55,iy,.01,1.6,pct,1,0,.78),gl.TRIANGLES);gT(mvp,T.skp[i],1.55,iy,.01,.38,.32);});
+    }
+  },
+  {id:'exp',px:7,py:.8,pz:-.5,ry:-Math.PI*.3,pw:4.2,ph:5.6,fa:.12,fs:.72,
+    draw(mvp){
+      gD(mvp,RC(0,0,0,4.2,5.6,.03,0,.07,.97),gl.TRIANGLES);
+      gD(mvp,BDR(0,0,.005,4.2,5.6,1,0,.78,.45,.025),gl.TRIANGLES);
+      gT(mvp,T.etit,0,2.4,.01,3.8,.46);
+      gD(mvp,RC(0,2.1,.01,3.5,.002,1,0,.78,.4),gl.TRIANGLES);
+      gT(mvp,T.er1,0,1.65,.01,4,.4);
+      gT(mvp,T.ec1,0,1.22,.01,4,.33);
+      gD(mvp,RC(-1.5,1.05,.01,.025,3.2,1,0,.78,.25),gl.TRIANGLES);
+      gD(mvp,RC(-1.5,.55,.01,.06,.06,1,0,.78,.8),gl.TRIANGLES);
+      gD(mvp,RC(-1.5,-.45,.01,.06,.06,1,0,.78,.8),gl.TRIANGLES);
+      gT(mvp,T.er2,0,-.42,.01,4,.4);
+      gT(mvp,T.ec2,0,-.85,.01,4,.33);
+    }
+  },
+  {id:'certs',px:-5,py:.8,pz:5,ry:Math.PI*.65,pw:3.6,ph:5,fa:.2,fs:.56,
+    draw(mvp){
+      gD(mvp,RC(0,0,0,3.6,5,.03,0,.07,.97),gl.TRIANGLES);
+      gD(mvp,BDR(0,0,.005,3.6,5,1,0,.78,.45,.025),gl.TRIANGLES);
+      gT(mvp,T.ctit,0,2.1,.01,3.2,.45);
+      gD(mvp,RC(0,1.8,.01,2.8,.002,1,0,.78,.4),gl.TRIANGLES);
+      CERTS.forEach((_,i)=>{const cy=1.52-i*.5;gT(mvp,T.cn[i],0,cy+.06,.01,3.4,.3);gT(mvp,T.ci[i],0,cy-.16,.01,3.4,.25);if(i<5)gD(mvp,RC(0,cy-.3,.01,3,.002,1,0,.4,.2),gl.TRIANGLES);});
+    }
+  },
+  {id:'edu',px:5,py:.8,pz:5,ry:-Math.PI*.65,pw:4,ph:5,fa:.14,fs:.78,
+    draw(mvp){
+      gD(mvp,RC(0,0,0,4,5,.03,0,.07,.97),gl.TRIANGLES);
+      gD(mvp,BDR(0,0,.005,4,5,1,0,.78,.45,.025),gl.TRIANGLES);
+      gT(mvp,T.edtit,0,2.1,.01,3.7,.45);
+      gD(mvp,RC(0,1.8,.01,3.2,.002,1,0,.78,.4),gl.TRIANGLES);
+      const rows=[['B.E. Mechanical Engineering','Kings College of Engg · Anna Univ · 2017','6.40'],['Higher Secondary (XII)','Sowdambikaa Mat. School · 68% · 2013','68%'],['Secondary (X)','Govt. Boys Hr. Sec. School · 66% · 2010','66%']];
+      const RT=rows.map(([t])=>mkTex(['> '+t],17,'#ffffff',640,40,'left'));
+      const RS=rows.map(([,s])=>mkTex([s],13,'#884466',680,34,'left'));
+      rows.forEach((_,i)=>{const by=1.45-i*.65;gT(mvp,RT[i],0,by,.01,3.7,.33);gT(mvp,RS[i],0,by-.28,.01,3.7,.28);if(i<2)gD(mvp,RC(0,by-.5,.01,3.4,.002,1,0,.4,.2),gl.TRIANGLES);});
+      const CT=mkTex(['>> senthilnathan148@gmail.com','>> +91 8220455877  //  linkedin: Senthil-nathan'],15,'#FF00C8',700,62);
+      gT(mvp,CT,0,-1.5,.01,3.7,.46);
+    }
+  },
+  {id:'training',px:0,py:4.8,pz:-2,ry:0,pw:7.2,ph:2.2,fa:.1,fs:.5,
+    draw(mvp){
+      gD(mvp,RC(0,0,0,7.2,2.2,.03,0,.07,.97),gl.TRIANGLES);
+      gD(mvp,BDR(0,0,.005,7.2,2.2,1,0,.78,.45,.025),gl.TRIANGLES);
+      gT(mvp,T.trtit,0,.78,.01,5,.43);
+      gD(mvp,RC(0,.44,.01,6,.002,1,0,.78,.35),gl.TRIANGLES);
+      T.tr.forEach((tex,i)=>gT(mvp,tex,0,.1-i*.45,.01,7,.38));
+    }
+  },
+];
+
+const spPos=[];
+cv.addEventListener('click',e=>{
+  PANELS.forEach((panel,i)=>{
+    if(panel.id==='hero'||panel.id==='training')return;
+    const sp=spPos[i];if(!sp)return;
+    const dx=e.clientX-sp.x,dy=e.clientY-sp.y,th=200/sp.w*dist;
+    if(Math.sqrt(dx*dx+dy*dy)<th)openP(panel.id);
   });
+});
 
-  // ── CERTIFICATIONS ──────────────────────────────────────
-  panel(-4.2,.5,3.5, Math.PI*.68, 3.6,4.8, .2,.6, mvp=>{
-    drawTex(mvp,T.ctit,0,2.0,.01,3.3,.5);
-    drawGeo(mvp,rect(0,1.69,.01,2.6,.006,0,.9,1,.5),gl.TRIANGLES);
-    CERTS.forEach((_,i)=>{
-      const cy=1.35-i*.52;
-      drawTex(mvp,T.cn[i],0,cy+.08,.01,3.4,.35);
-      drawTex(mvp,T.ci[i],0,cy-.14,.01,3.4,.30);
-      if(i<5) drawGeo(mvp,rect(0,cy-.3,.01,3.0,.004,.1,.3,.4,.3),gl.TRIANGLES);
-    });
+function getS(px,py,pz,VP){
+  const p=new Float32Array([px,py,pz,1]),r=new Float32Array(4);
+  for(let i=0;i<4;i++){r[i]=0;for(let j=0;j<4;j++)r[i]+=VP[j*4+i]*p[j];}
+  if(!r[3])return null;
+  return{x:(r[0]/r[3]+1)/2*W,y:(1-r[1]/r[3])/2*H,w:r[3]};
+}
+
+let tick=0;
+function frame(){
+  if(vrActive){requestAnimationFrame(frame);return;}
+  tick+=.005;
+  gl.clearColor(.012,0,.032,1);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.viewport(0,0,W,H);
+  if(Date.now()-lastAct>3000&&!document.getElementById('overlay').classList.contains('open'))yaw+=.002;
+  const proj=pr(m4(),Math.PI/3,W/H,.1,200);
+  let V=id(m4());V=ml(m4(),V,tr(0,0,-dist));V=ml(m4(),V,rx(pitch));V=ml(m4(),V,ry(yaw));
+  const VP=ml(m4(),proj,V);
+  gD(VP,CITY,gl.LINES);
+  gD(VP,PARTS,gl.POINTS);
+
+  spPos.length=0;
+  PANELS.forEach((panel,i)=>{
+    const fy=panel.py+Math.sin(tick*panel.fs+i*1.3)*panel.fa;
+    const M=ml(m4(),tr(panel.px,fy,panel.pz),ry(panel.ry));
+    const MVP=ml(m4(),VP,M);
+    panel.draw(MVP);
+    spPos.push(getS(panel.px,panel.py,panel.pz,VP));
   });
-
-  // ── EDUCATION + CONTACT ─────────────────────────────────
-  panel(4.2,.5,3.5, -Math.PI*.68, 3.8,4.8, .16,.8, mvp=>{
-    drawTex(mvp,T.edtit,0,2.0,.01,3.5,.5);
-    drawGeo(mvp,rect(0,1.69,.01,2.8,.006,0,.9,1,.5),gl.TRIANGLES);
-    const ys=[1.32,.92,.52,.12,-.28,-.68];
-    T.edu.forEach((tex,i)=>{ drawTex(mvp,tex,0,ys[i],.01,3.6,i%2===0?.38:.33); });
-    drawGeo(mvp,rect(0,-1.05,.01,3.2,.005,0,.9,1,.3),gl.TRIANGLES);
-    drawTex(mvp,T.cont,0,-1.5,.01,3.6,.52);
-  });
-
-  // ── TRAINING — overhead ──────────────────────────────────
-  panel(0,4.5,-2.5, 0, 7.0,2.1, .12,.55, mvp=>{
-    drawTex(mvp,T.trtit,0,.72,.01,4.5,.5);
-    drawGeo(mvp,rect(0,.38,.01,5,.006,0,.9,1,.5),gl.TRIANGLES);
-    T.tr.forEach((tex,i)=>drawTex(mvp,tex,0,.02-i*.48,.01,6.8,.38));
-  });
-
   requestAnimationFrame(frame);
 }
 frame();
 
-// VR button
-document.getElementById('vrbtn').onclick=()=>{
-  if(navigator.xr){
-    navigator.xr.isSessionSupported('immersive-vr').then(ok=>{
-      if(ok) navigator.xr.requestSession('immersive-vr').catch(e=>alert('VR error: '+e));
-      else alert('Open this page in Meta Quest 3S browser for full VR!');
-    });
-  } else alert('Open this page in Meta Quest 3S browser for full VR!');
+const PD={
+  skills:{title:'> POWER_SKILLS.exe',html:`<div>${[['SolidWorks',0.92],['AutoCAD',0.90],['CATIA V5',0.88],['Fusion 360',0.78],['Creo',0.75],['Inventor',0.72],['Photoshop',0.70],['AWS Cloud',0.68],['Excel Expert',0.82]].map(([n,p])=>`<div class="row"><div class="rname">${n}</div><div class="rtrack"><div class="rfill" style="width:${p*100}%"></div></div><div class="rpct">${Math.round(p*100)}%</div></div>`).join('')}</div>`},
+  exp:{title:'> WORK_EXP.log',html:`<div class="ecard"><h3>CORPORATE TRAINER — CAD/CAM & DESIGN</h3><div class="eco">Institute of Industrial Design, Pondicherry &nbsp;·&nbsp; 7 YEARS</div><ul><li>SolidWorks, CATIA V5, AutoCAD, Creo, Fusion 360, Inventor</li><li>AWS Cloud, IoT, Android Studio sessions</li><li>BIW design, Alias Surface, Clay Modelling, Reverse Engineering</li><li>Adobe Photoshop & Excel Expert for design teams</li></ul></div><div class="ecard"><h3>JUNIOR ENGINEER — AUTOCAD STRUCTURAL</h3><div class="eco">ASE Structure Design Pvt. Ltd., Chennai &nbsp;·&nbsp; Feb 2021 – Jul 2022</div><ul><li>Telecom tower site drawings using AutoCAD</li><li>Structural drawing modification for tech upgrades</li><li>Radiation zone analysis for telecom sites</li></ul></div>`},
+  certs:{title:'> CERTS.dat',html:`<div>${[['Proficient in SolidWorks','Dassault Systemes · 2022'],['Proficient in Revit BIM','Autodesk · 2026'],['Proficient in Revit MEP','Autodesk · 2022'],['Master in Auto Body Design','Dassault/Autodesk · 2022'],['AWS Academy Cloud Foundations','Amazon · 2025'],['AutoCAD Certified Professional','Autodesk · Global']].map(([n,i])=>`<div class="crow"><div class="cn">> ${n}</div><div class="ci">${i}</div></div>`).join('')}</div>`},
+  edu:{title:'> EDU_CONTACT.sys',html:`<div><div class="edu-r"><div><div class="en">B.E. Mechanical Engineering</div><div class="es">Kings College of Engineering, Thanjavur · Anna University</div></div><div class="eg">6.40</div></div><div class="edu-r"><div><div class="en">Higher Secondary (XII)</div><div class="es">Sowdambikaa Mat. Hr. Sec. School · 68% · 2013</div></div><div class="eg">68%</div></div><div class="edu-r"><div><div class="en">Secondary (X)</div><div class="es">Govt. Boys Hr. Sec. School, Aranthangi · 66% · 2010</div></div><div class="eg">66%</div></div></div><div style="margin-top:18px"><div style="font-size:10px;color:#884466;letter-spacing:3px;margin-bottom:12px">CONTACT</div><div style="font-size:11px;color:#CC99BB;line-height:2.2;letter-spacing:1px">>> senthilnathan148@gmail.com<br>>> +91 8220455877<br>>> linkedin.com/in/Senthil-nathan<br>>> Pondicherry, Tamil Nadu</div></div><div style="margin-top:18px"><div style="font-size:10px;color:#884466;letter-spacing:3px;margin-bottom:10px">TRAINING MODULES</div><div>${['SolidWorks','CATIA V5','AutoCAD','Creo','Fusion 360','Inventor'].map(t=>`<span class="tag tc">${t}</span>`).join('')}${['Body In White','Rev. Eng.','Clay Modelling','Alias Surface'].map(t=>`<span class="tag td">${t}</span>`).join('')}${['AWS Cloud','IoT','Android Studio','Photoshop','Excel'].map(t=>`<span class="tag te">${t}</span>`).join('')}</div></div>`}
 };
+
+function openP(id){const d=PD[id];if(!d)return;document.getElementById('otitle').textContent=d.title;document.getElementById('ocontent').innerHTML=d.html;document.getElementById('overlay').classList.add('open');lastAct=Date.now();}
+function closeP(){document.getElementById('overlay').classList.remove('open');}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target===document.getElementById('overlay'))closeP();});
 </script>
-</body>
-</html>
+
