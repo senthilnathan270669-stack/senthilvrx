@@ -72,8 +72,15 @@ let xrSession=null,xrRefSpace=null,vrActive=false;
 const vrBtn=document.getElementById('vr-btn');
 const vrStatus=document.getElementById('vr-status');
 
+// Controller state
+const ctrl={left:{x:0,y:0,trigger:false,grip:false},right:{x:0,y:0,trigger:false,grip:false}};
+let prevTriggerL=false,prevTriggerR=false;
+
+// Gaze/reticle — which panel is currently looked at in VR
+let gazePanel=null,gazeDwell=0;
+
 async function initXR(){
-  if(!navigator.xr){vrStatus.textContent='WebXR not supported on this browser';vrStatus.style.display='block';return;}
+  if(!navigator.xr){vrStatus.textContent='WebXR not supported';vrStatus.style.display='block';return;}
   const supported=await navigator.xr.isSessionSupported('immersive-vr').catch(()=>false);
   if(supported){vrBtn.style.display='block';vrStatus.style.display='block';vrStatus.textContent='VR HEADSET DETECTED — CLICK ENTER VR';}
   else{vrStatus.style.display='block';vrStatus.textContent='VR not available — open in Meta Browser';}
@@ -83,16 +90,81 @@ async function enterVR(){
   if(xrSession){xrSession.end();return;}
   try{
     await gl.makeXRCompatible();
-    xrSession=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor'],optionalFeatures:['bounded-floor']});
+    xrSession=await navigator.xr.requestSession('immersive-vr',{
+      requiredFeatures:['local-floor'],
+      optionalFeatures:['bounded-floor','hand-tracking']
+    });
     xrRefSpace=await xrSession.requestReferenceSpace('local-floor');
     const layer=new XRWebGLLayer(xrSession,gl);
     xrSession.updateRenderState({baseLayer:layer});
     vrActive=true;
     vrBtn.textContent='[ EXIT VR ]';
-    vrStatus.textContent='VR ACTIVE — LOOK AROUND THE CYBERPUNK CITY';
-    xrSession.addEventListener('end',()=>{xrSession=null;xrRefSpace=null;vrActive=false;vrBtn.textContent='[ ENTER VR ]';vrStatus.textContent='VR SESSION ENDED';W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;});
+    vrStatus.textContent='VR ACTIVE · L-STICK:ROTATE · R-STICK:ZOOM · TRIGGER:SELECT';
+    xrSession.addEventListener('end',()=>{
+      xrSession=null;xrRefSpace=null;vrActive=false;
+      vrBtn.textContent='[ ENTER VR ]';
+      vrStatus.textContent='VR SESSION ENDED';
+      W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;
+    });
     xrSession.requestAnimationFrame(xrFrame);
   }catch(e){vrStatus.textContent='VR ERROR: '+e.message;console.error(e);}
+}
+
+function readControllers(frame){
+  if(!xrSession)return;
+  for(const src of xrSession.inputSources){
+    const gp=src.gamepad;
+    if(!gp)continue;
+    const hand=src.handedness; // 'left' or 'right'
+    if(hand==='left'||hand==='right'){
+      // Axes: [0]=thumbstick X, [1]=thumbstick Y (on Quest controllers)
+      const ax=gp.axes.length>=2?gp.axes[2]||gp.axes[0]||0:0;
+      const ay=gp.axes.length>=2?gp.axes[3]||gp.axes[1]||0:0;
+      ctrl[hand].x=Math.abs(ax)>0.12?ax:0;
+      ctrl[hand].y=Math.abs(ay)>0.12?ay:0;
+      // Trigger = button index 0, Grip = button index 1
+      ctrl[hand].trigger=gp.buttons[0]?.pressed||false;
+      ctrl[hand].grip=gp.buttons[1]?.pressed||false;
+    }
+  }
+}
+
+function applyControllerInput(){
+  const spd=0.03;
+  // Left stick → rotate (yaw) + pitch
+  if(ctrl.left.x!==0) yaw-=ctrl.left.x*spd;
+  if(ctrl.left.y!==0) pitch=Math.max(-.5,Math.min(.45,pitch-ctrl.left.y*spd*0.6));
+  // Right stick Y → zoom in/out
+  if(ctrl.right.y!==0) dist=Math.max(3,Math.min(18,dist+ctrl.right.y*0.08));
+  // Right stick X → yaw (alternative / strafe rotate)
+  if(ctrl.right.x!==0) yaw-=ctrl.right.x*spd*0.5;
+
+  // Trigger press (rising edge) → open nearest panel (gaze-based)
+  const trigPressed=(ctrl.left.trigger||ctrl.right.trigger);
+  const prevPressed=(prevTriggerL||prevTriggerR);
+  if(trigPressed&&!prevPressed&&gazePanel){
+    openP(gazePanel);
+  }
+  prevTriggerL=ctrl.left.trigger;
+  prevTriggerR=ctrl.right.trigger;
+  lastAct=Date.now();
+}
+
+// Simple gaze hit: find panel closest to screen center in VR
+function updateGaze(VP){
+  let best=null,bestDist=Infinity;
+  PANELS.forEach(panel=>{
+    if(panel.id==='hero'||panel.id==='training')return;
+    // Project panel center to NDC, find dist from center (0,0)
+    const pw=new Float32Array([panel.px,panel.py,panel.pz,1]),r=new Float32Array(4);
+    for(let i=0;i<4;i++){r[i]=0;for(let j=0;j<4;j++)r[i]+=VP[j*4+i]*pw[j];}
+    if(!r[3]||r[3]<0)return;
+    const nx=r[0]/r[3],ny=r[1]/r[3],nz=r[2]/r[3];
+    if(nz>1)return; // behind camera
+    const d=Math.sqrt(nx*nx+ny*ny);
+    if(d<0.4&&d<bestDist){bestDist=d;best=panel.id;}
+  });
+  gazePanel=best;
 }
 
 function xrFrame(t,frame){
@@ -100,18 +172,26 @@ function xrFrame(t,frame){
   xrSession.requestAnimationFrame(xrFrame);
   const pose=frame.getViewerPose(xrRefSpace);
   if(!pose)return;
+
+  readControllers(frame);
+  applyControllerInput();
+  tick+=.005;
+
   const glLayer=xrSession.renderState.baseLayer;
   gl.bindFramebuffer(gl.FRAMEBUFFER,glLayer.framebuffer);
-  tick+=.005;
   gl.clearColor(.012,0,.032,1);
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+
   for(const view of pose.views){
     const vp=glLayer.getViewport(view);
     gl.viewport(vp.x,vp.y,vp.width,vp.height);
-    const proj=view.projectionMatrix;
-    const vm=view.transform.inverse.matrix;
-    // Build VP from XR matrices
-    const VP=ml(m4(),new Float32Array(proj),new Float32Array(vm));
+
+    // Combine XR view matrix with our yaw/pitch/dist orbit camera
+    const xrVM=new Float32Array(view.transform.inverse.matrix);
+    const orbit=ml(m4(),ml(m4(),tr(0,0,-dist),rx(pitch)),ry(yaw));
+    const VM=ml(m4(),xrVM,orbit);
+    const VP=ml(m4(),new Float32Array(view.projectionMatrix),VM);
+
     gD(VP,CITY,gl.LINES);
     gD(VP,PARTS,gl.POINTS);
     PANELS.forEach((panel,i)=>{
@@ -120,6 +200,8 @@ function xrFrame(t,frame){
       const MVP=ml(m4(),VP,M);
       panel.draw(MVP);
     });
+    // Update gaze only for first view (left eye)
+    if(view===pose.views[0])updateGaze(VP);
   }
 }
 
