@@ -7,59 +7,56 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-body{background:#0a1a0a;overflow:hidden;font-family:'Rajdhani',sans-serif;}
+body{background:#0a1a08;overflow:hidden;font-family:'Rajdhani',sans-serif;}
 canvas{display:block;}
-#topbar{position:fixed;top:0;left:0;right:0;padding:14px 32px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(5,15,5,0.95),transparent);pointer-events:none;z-index:10;}
-.t-name{font-family:'Orbitron',monospace;font-size:13px;font-weight:900;letter-spacing:6px;color:#7fff7f;text-shadow:0 0 20px rgba(100,255,100,0.4);}
-.t-role{font-size:11px;letter-spacing:3px;color:rgba(100,200,100,0.45);text-transform:uppercase;}
-#hud{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(5,12,5,0.92);border:1px solid rgba(80,180,80,0.2);border-top:2px solid rgba(80,200,80,0.5);padding:12px 24px;z-index:10;}
-.hbtn{font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:3px;color:rgba(100,220,100,0.6);cursor:pointer;text-transform:uppercase;padding:6px 14px;border:1px solid rgba(80,180,80,0.15);background:transparent;transition:all .25s;}
-.hbtn:hover{color:#7fff7f;border-color:rgba(100,220,100,0.5);background:rgba(80,180,80,0.06);text-shadow:0 0 10px rgba(100,255,100,0.3);}
-.hdiv{width:1px;height:16px;background:rgba(80,180,80,0.12);}
-#vr-btn{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(5,12,5,0.95);border:1px solid #7fff7f;border-top:2px solid #7fff7f;color:#7fff7f;padding:12px 36px;font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:5px;text-transform:uppercase;cursor:pointer;z-index:10;display:none;transition:all .25s;}
-#vr-btn:hover{background:#7fff7f;color:#050f05;}
-#vr-status{position:fixed;top:62px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:4px;color:rgba(100,220,100,0.4);text-transform:uppercase;display:none;z-index:10;pointer-events:none;}
-#crosshair{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:18px;height:18px;pointer-events:none;display:none;z-index:10;}
-#crosshair::before,#crosshair::after{content:'';position:absolute;background:#7fff7f;opacity:0.7;}
-#crosshair::before{width:2px;height:100%;left:50%;transform:translateX(-50%);}
-#crosshair::after{height:2px;width:100%;top:50%;transform:translateY(-50%);}
+#topbar{position:fixed;top:0;left:0;right:0;padding:14px 32px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(5,15,5,0.9),transparent);pointer-events:none;z-index:10;}
+.t-name{font-family:'Orbitron',monospace;font-size:13px;font-weight:900;letter-spacing:6px;color:#a8e063;text-shadow:0 0 20px rgba(140,210,60,0.4);}
+.t-role{font-size:11px;letter-spacing:3px;color:rgba(140,200,80,0.4);text-transform:uppercase;}
+#hud{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(5,12,3,0.88);border:1px solid rgba(100,160,40,0.2);border-top:2px solid rgba(120,190,50,0.5);padding:12px 24px;z-index:10;}
+.hbtn{font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:3px;color:rgba(140,210,60,0.65);cursor:pointer;text-transform:uppercase;padding:6px 14px;border:1px solid rgba(100,160,40,0.15);background:transparent;transition:all .25s;}
+.hbtn:hover{color:#a8e063;border-color:rgba(140,210,60,0.5);background:rgba(100,160,40,0.06);}
+.hdiv{width:1px;height:16px;background:rgba(100,160,40,0.12);}
+#vr-btn{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:rgba(5,12,3,0.95);border:1px solid #a8e063;border-top:2px solid #a8e063;color:#a8e063;padding:12px 36px;font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:5px;text-transform:uppercase;cursor:pointer;z-index:10;display:none;transition:all .25s;}
+#vr-btn:hover{background:#a8e063;color:#050f02;}
+#vr-status{position:fixed;top:60px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:4px;color:rgba(140,210,60,0.4);text-transform:uppercase;display:none;z-index:10;pointer-events:none;white-space:nowrap;}
+#crosshair{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;display:none;z-index:10;}
+#crosshair svg{width:28px;height:28px;opacity:0.75;}
+#back-btn{position:fixed;top:68px;right:24px;background:rgba(5,12,3,0.92);border:1px solid rgba(120,190,50,0.35);border-top:2px solid #a8e063;color:#a8e063;padding:10px 22px;font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;cursor:pointer;z-index:10;display:none;transition:all .25s;}
+#back-btn:hover{background:#a8e063;color:#050f02;}
 /* Overlay */
-#back-btn{position:fixed;top:70px;right:24px;background:rgba(5,12,5,0.92);border:1px solid rgba(80,200,80,0.35);border-top:2px solid #7fff7f;color:#7fff7f;padding:10px 22px;font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;cursor:pointer;z-index:10;display:none;transition:all .25s;}
-#back-btn:hover{background:#7fff7f;color:#050f05;}
-#panel-hint{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);font-family:'Orbitron',monospace;font-size:9px;letter-spacing:4px;color:rgba(100,220,100,0.45);pointer-events:none;z-index:10;display:none;text-transform:uppercase;}
 .skill-row{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
-.sk-name{font-size:13px;color:rgba(160,230,160,0.8);width:110px;flex-shrink:0;letter-spacing:1px;}
-.sk-track{flex:1;height:3px;background:rgba(80,180,80,0.07);border-radius:2px;}
-.sk-fill{height:100%;background:linear-gradient(90deg,rgba(80,200,80,0.4),#7fff7f);border-radius:2px;}
-.sk-pct{font-size:11px;color:#7fff7f;width:34px;text-align:right;font-family:'Orbitron',monospace;}
-.exp-card{border-left:2px solid rgba(80,200,80,0.35);padding:16px 18px;margin-bottom:16px;background:rgba(80,200,80,0.025);}
+.sk-name{font-size:13px;color:rgba(200,240,160,0.85);width:110px;flex-shrink:0;letter-spacing:1px;}
+.sk-track{flex:1;height:3px;background:rgba(100,180,40,0.1);border-radius:2px;}
+.sk-fill{height:100%;background:linear-gradient(90deg,rgba(120,200,50,0.5),#a8e063);border-radius:2px;}
+.sk-pct{font-size:11px;color:#a8e063;width:34px;text-align:right;font-family:'Orbitron',monospace;}
+.exp-card{border-left:2px solid rgba(120,190,50,0.4);padding:16px 18px;margin-bottom:16px;background:rgba(100,160,30,0.04);}
 .exp-card h3{font-family:'Orbitron',monospace;font-size:11px;color:#fff;margin-bottom:5px;letter-spacing:2px;font-weight:400;}
-.exp-org{font-size:12px;color:rgba(80,200,80,0.6);margin-bottom:12px;letter-spacing:1px;}
-.exp-card li{font-size:12px;color:rgba(130,200,130,0.55);line-height:2.1;list-style:none;padding-left:14px;}
-.exp-card li::before{content:'∙ ';color:rgba(80,200,80,0.4);}
-.cert-row{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(80,180,80,0.06);}
+.exp-org{font-size:12px;color:rgba(140,210,60,0.6);margin-bottom:12px;letter-spacing:1px;}
+.exp-card li{font-size:12px;color:rgba(160,220,120,0.5);line-height:2.1;list-style:none;padding-left:14px;}
+.exp-card li::before{content:'∙ ';color:rgba(120,190,50,0.45);}
+.cert-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(100,160,40,0.07);}
 .cert-row:last-child{border:none;}
-.cert-name{font-size:12px;color:rgba(170,230,170,0.85);letter-spacing:1px;}
-.cert-org{font-size:11px;color:rgba(80,200,80,0.5);text-align:right;margin-left:12px;flex-shrink:0;}
-.edu-row{display:flex;justify-content:space-between;align-items:flex-start;padding:13px 0;border-bottom:1px solid rgba(80,180,80,0.06);}
+.cert-name{font-size:12px;color:rgba(200,240,160,0.85);letter-spacing:1px;}
+.cert-org{font-size:11px;color:rgba(120,190,50,0.5);text-align:right;margin-left:12px;flex-shrink:0;}
+.edu-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(100,160,40,0.07);}
 .edu-row:last-child{border:none;}
 .edu-title{font-family:'Orbitron',monospace;font-size:11px;color:#fff;margin-bottom:4px;font-weight:400;letter-spacing:1px;}
-.edu-sub{font-size:11px;color:rgba(80,160,80,0.5);}
-.edu-grade{font-family:'Orbitron',monospace;font-size:24px;color:#7fff7f;}
-.contact-item{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(80,180,80,0.05);color:rgba(170,230,170,0.65);font-size:12px;letter-spacing:1px;}
+.edu-sub{font-size:11px;color:rgba(100,160,60,0.5);}
+.edu-grade{font-family:'Orbitron',monospace;font-size:24px;color:#a8e063;}
+.contact-item{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(100,160,40,0.06);color:rgba(190,235,150,0.65);font-size:12px;letter-spacing:1px;}
 .contact-item:last-child{border:none;}
-.c-icon{color:rgba(80,200,80,0.45);width:20px;text-align:center;}
+.c-icon{color:rgba(120,190,50,0.45);width:20px;text-align:center;}
 .tag{display:inline-block;font-size:9px;padding:4px 10px;margin:3px;border:1px solid;letter-spacing:2px;font-family:'Rajdhani',sans-serif;}
-.tag-cad{color:#7fff7f;border-color:rgba(80,200,80,0.25);}
-.tag-design{color:#aaffaa;border-color:rgba(150,255,150,0.25);}
-.tag-tech{color:#ccffcc;border-color:rgba(180,255,180,0.25);}
-.section-label{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:5px;color:rgba(80,200,80,0.3);margin:20px 0 14px;text-transform:uppercase;}
+.tag-cad{color:#a8e063;border-color:rgba(140,210,60,0.25);}
+.tag-design{color:#c8f080;border-color:rgba(180,240,100,0.25);}
+.tag-tech{color:#d8f8a0;border-color:rgba(200,250,140,0.25);}
+.section-label{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:5px;color:rgba(120,190,50,0.3);margin:20px 0 14px;text-transform:uppercase;}
 </style>
 </head>
 <body>
 <div id="topbar">
   <div class="t-name">Senthil Nathan A</div>
-  <div class="t-role">Mechanical Engineer &nbsp;·&nbsp; CAD/CAM Trainer &nbsp;·&nbsp; Forest Portfolio</div>
+  <div class="t-role">Mechanical Engineer · CAD/CAM Trainer · Forest Portfolio</div>
 </div>
 <div id="hud">
   <button class="hbtn" onclick="flyState==='viewing'?closeP():openP('skills')">Skills</button>
@@ -72,1012 +69,712 @@ canvas{display:block;}
 </div>
 <button id="vr-btn" onclick="enterVR()">[ ENTER VR ]</button>
 <div id="vr-status"></div>
-<div id="crosshair"></div>
+<div id="crosshair">
+  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="14" cy="14" r="5" stroke="#a8e063" stroke-width="1.2"/>
+    <line x1="14" y1="2" x2="14" y2="8" stroke="#a8e063" stroke-width="1.2"/>
+    <line x1="14" y1="20" x2="14" y2="26" stroke="#a8e063" stroke-width="1.2"/>
+    <line x1="2" y1="14" x2="8" y2="14" stroke="#a8e063" stroke-width="1.2"/>
+    <line x1="20" y1="14" x2="26" y2="14" stroke="#a8e063" stroke-width="1.2"/>
+  </svg>
+</div>
 <button id="back-btn" onclick="closeP()">[ ← BACK ]</button>
-<div id="panel-hint">TRIGGER / CLICK TO OPEN PANEL</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// ── Renderer ─────────────────────────────────────────────────────────────────
-const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-renderer.setSize(window.innerWidth,window.innerHeight);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.85;
-renderer.outputEncoding = THREE.sRGBEncoding;
-document.body.appendChild(renderer.domElement);
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0a1a08);
-scene.fog = new THREE.FogExp2(0x0d1f0a, 0.038);
-
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 200);
-window.addEventListener('resize',()=>{
-  camera.aspect=window.innerWidth/window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth,window.innerHeight);
+// ── Procedural Texture Factory ────────────────────────────────────────────────
+function makeTex(w,h,fn){
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  fn(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
+}
+// Bark texture — dark brown with vertical streaks
+const barkTex=makeTex(256,512,(ctx,w,h)=>{
+  ctx.fillStyle='#2a1505';ctx.fillRect(0,0,w,h);
+  for(let i=0;i<180;i++){
+    const x=Math.random()*w;
+    const shade=Math.floor(20+Math.random()*40);
+    ctx.strokeStyle=`rgb(${shade+10},${shade-5},${Math.floor(shade*0.3)})`;
+    ctx.lineWidth=1+Math.random()*3;
+    ctx.beginPath();ctx.moveTo(x,0);
+    for(let y=0;y<h;y+=8)ctx.lineTo(x+(Math.random()-0.5)*6,y);
+    ctx.stroke();
+  }
+  // Knots
+  for(let i=0;i<6;i++){
+    const kx=Math.random()*w,ky=Math.random()*h,kr=4+Math.random()*10;
+    ctx.strokeStyle='#150a02';ctx.lineWidth=2;
+    ctx.beginPath();ctx.ellipse(kx,ky,kr,kr*0.6,Math.random(),0,Math.PI*2);ctx.stroke();
+  }
+});
+const barkRough=makeTex(256,512,(ctx,w,h)=>{
+  ctx.fillStyle='#888';ctx.fillRect(0,0,w,h);
+  for(let i=0;i<200;i++){
+    const v=Math.floor(100+Math.random()*155);ctx.fillStyle=`rgb(${v},${v},${v})`;
+    ctx.fillRect(Math.random()*w,Math.random()*h,2+Math.random()*6,1+Math.random()*2);
+  }
+});
+// Leaf texture — detailed green with veins
+const leafTex=makeTex(256,256,(ctx,w,h)=>{
+  // Base gradient green
+  const g=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,w*0.7);
+  g.addColorStop(0,'#3a7a12');g.addColorStop(0.5,'#2d6010');g.addColorStop(1,'#1a4008');
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  // Noise variation
+  for(let i=0;i<600;i++){
+    const v=Math.random();ctx.fillStyle=`rgba(${v>0.5?80:20},${v>0.5?140:80},${v>0.5?20:5},0.08)`;
+    ctx.fillRect(Math.random()*w,Math.random()*h,3+Math.random()*8,3+Math.random()*8);
+  }
+  // Veins
+  ctx.strokeStyle='rgba(20,60,5,0.35)';ctx.lineWidth=0.8;
+  for(let i=0;i<12;i++){
+    ctx.beginPath();ctx.moveTo(w/2,h*0.9);
+    ctx.quadraticCurveTo(w/2+(Math.random()-0.5)*w*0.6,h*0.5,Math.random()*w,Math.random()*h*0.3);
+    ctx.stroke();
+  }
+});
+// Ground texture — dark forest floor with leaf litter
+const groundTex=makeTex(512,512,(ctx,w,h)=>{
+  ctx.fillStyle='#1a1005';ctx.fillRect(0,0,w,h);
+  // Soil noise
+  for(let i=0;i<2000;i++){
+    const v=Math.floor(15+Math.random()*30);
+    ctx.fillStyle=`rgb(${v+8},${v},${Math.floor(v*0.4)})`;
+    ctx.fillRect(Math.random()*w,Math.random()*h,2+Math.random()*5,2+Math.random()*4);
+  }
+  // Leaf litter
+  for(let i=0;i<80;i++){
+    const lx=Math.random()*w,ly=Math.random()*h;
+    const colors=['#3a2008','#4a2a05','#2a3a05','#1a2a03','#5a3510'];
+    ctx.fillStyle=colors[Math.floor(Math.random()*colors.length)];
+    ctx.beginPath();ctx.ellipse(lx,ly,4+Math.random()*10,2+Math.random()*6,Math.random()*Math.PI,0,Math.PI*2);ctx.fill();
+  }
+});
+const groundRough=makeTex(512,512,(ctx,w,h)=>{
+  ctx.fillStyle='#555';ctx.fillRect(0,0,w,h);
+  for(let i=0;i<3000;i++){const v=80+Math.floor(Math.random()*120);ctx.fillStyle=`rgb(${v},${v},${v})`;ctx.fillRect(Math.random()*w,Math.random()*h,2,2);}
+});
+// Sky texture — dawn forest sky
+const skyTex=makeTex(1024,512,(ctx,w,h)=>{
+  const g=ctx.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,'#0a1a06');g.addColorStop(0.3,'#152d0a');g.addColorStop(0.6,'#1e4010');g.addColorStop(1,'#2a5018');
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  // Stars
+  for(let i=0;i<200;i++){
+    const v=150+Math.floor(Math.random()*105);ctx.fillStyle=`rgba(${v},${v+20},${v},${Math.random()*0.6+0.1})`;
+    const sx=Math.random()*w,sy=Math.random()*h*0.5;const sr=0.5+Math.random()*1.2;
+    ctx.beginPath();ctx.arc(sx,sy,sr,0,Math.PI*2);ctx.fill();
+  }
+  // Canopy silhouette at bottom
+  ctx.fillStyle='#060e03';
+  for(let x=0;x<w;x+=3){
+    const ch=h*0.45+Math.sin(x*0.05)*40+Math.sin(x*0.02)*60+Math.random()*20;
+    ctx.fillRect(x,h-ch,4,ch);
+  }
 });
 
-// ── Lighting ─────────────────────────────────────────────────────────────────
-// Moon/ambient
-scene.add(new THREE.AmbientLight(0x0a2010, 3.5));
+// ── Renderer ──────────────────────────────────────────────────────────────────
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.1;
+renderer.outputEncoding=THREE.sRGBEncoding;
+document.body.appendChild(renderer.domElement);
 
-// Sun rays through canopy
-const sun = new THREE.DirectionalLight(0x88cc66, 1.2);
-sun.position.set(10,30,10);
-sun.castShadow = true;
-sun.shadow.mapSize.width = 2048;
-sun.shadow.mapSize.height = 2048;
-sun.shadow.camera.near = 0.5;
-sun.shadow.camera.far = 100;
-sun.shadow.camera.left = -40;
-sun.shadow.camera.right = 40;
-sun.shadow.camera.top = 40;
-sun.shadow.camera.bottom = -40;
-sun.shadow.bias = -0.001;
+const scene=new THREE.Scene();
+// Sky sphere
+const skyGeo=new THREE.SphereGeometry(120,32,16);
+const skyMat=new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide});
+scene.add(new THREE.Mesh(skyGeo,skyMat));
+scene.fog=new THREE.FogExp2(0x1a3a0d,0.028);
+
+const camera=new THREE.PerspectiveCamera(72,window.innerWidth/window.innerHeight,0.1,200);
+window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
+
+// ── Lighting ──────────────────────────────────────────────────────────────────
+// Moonlight (cool blue-white)
+const moon=new THREE.DirectionalLight(0xd0e8ff,0.5);
+moon.position.set(-20,40,-15);moon.castShadow=true;
+moon.shadow.mapSize.width=moon.shadow.mapSize.height=2048;
+moon.shadow.camera.left=moon.shadow.camera.bottom=-40;
+moon.shadow.camera.right=moon.shadow.camera.top=40;
+moon.shadow.camera.far=100;moon.shadow.bias=-0.001;
+scene.add(moon);
+// Sunlight (warm golden through canopy)
+const sun=new THREE.DirectionalLight(0xffd080,1.4);
+sun.position.set(15,35,10);sun.castShadow=true;
+sun.shadow.mapSize.width=sun.shadow.mapSize.height=2048;
+sun.shadow.camera.left=sun.shadow.camera.bottom=-45;
+sun.shadow.camera.right=sun.shadow.camera.top=45;
+sun.shadow.camera.far=100;sun.shadow.bias=-0.001;
 scene.add(sun);
-
-// Warm fill from below
-const fill = new THREE.HemisphereLight(0x1a3a0a, 0x050f03, 0.8);
-scene.add(fill);
-
+// Sky dome ambient
+scene.add(new THREE.HemisphereLight(0x4a7a20,0x1a0f05,1.2));
+// Ground bounce
+const bounce=new THREE.DirectionalLight(0x3a6a10,0.3);
+bounce.position.set(0,-1,0);scene.add(bounce);
 // Firefly point lights
-const fireflyColors = [0x88ff44, 0xaaffaa, 0x66ff88, 0xccff66];
-const fireflies = [];
-for(let i=0;i<12;i++){
-  const pl = new THREE.PointLight(fireflyColors[i%4], 0.8, 6);
-  const a = (i/12)*Math.PI*2;
-  const r = 5+Math.random()*10;
-  pl.position.set(Math.cos(a)*r, 0.8+Math.random()*2, Math.sin(a)*r);
+const ffColors=[0xffe080,0xffd040,0xffee80,0xffc060];
+const fireflies=[];
+for(let i=0;i<10;i++){
+  const pl=new THREE.PointLight(ffColors[i%4],1.2,7);
+  const a=(i/10)*Math.PI*2;const r=6+Math.random()*10;
+  pl.position.set(Math.cos(a)*r,0.5+Math.random()*2,Math.sin(a)*r);
   scene.add(pl);
-  fireflies.push({light:pl, a, r, speed:0.3+Math.random()*0.5, phase:Math.random()*Math.PI*2, baseY:pl.position.y});
+  fireflies.push({light:pl,a,r,speed:0.2+Math.random()*0.4,phase:Math.random()*Math.PI*2,baseY:pl.position.y});
 }
 
-// ── Ground ───────────────────────────────────────────────────────────────────
-const groundGeo = new THREE.CircleGeometry(60, 64);
-const groundMat = new THREE.MeshStandardMaterial({color:0x0d1f08, roughness:1, metalness:0});
-const ground = new THREE.Mesh(groundGeo, groundMat);
-ground.rotation.x = -Math.PI/2;
-ground.receiveShadow = true;
-scene.add(ground);
+// ── Ground ────────────────────────────────────────────────────────────────────
+const groundGeo=new THREE.PlaneGeometry(100,100,80,80);
+const gpos=groundGeo.attributes.position;
+for(let i=0;i<gpos.count;i++){
+  const x=gpos.getX(i),z=gpos.getY(i);
+  gpos.setZ(i,Math.sin(x*0.18)*0.35+Math.cos(z*0.22)*0.28+Math.sin(x*0.08+z*0.12)*0.5);
+}
+groundGeo.computeVertexNormals();
+groundTex.repeat.set(12,12);groundRough.repeat.set(12,12);
+const groundMat=new THREE.MeshStandardMaterial({map:groundTex,roughnessMap:groundRough,roughness:0.95,metalness:0});
+const ground=new THREE.Mesh(groundGeo,groundMat);
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 
-// Grass tufts
-const grassMat = new THREE.MeshStandardMaterial({color:0x1a3a0a, roughness:1, side:THREE.DoubleSide});
-for(let i=0;i<400;i++){
-  const a=Math.random()*Math.PI*2, r=1+Math.random()*30;
-  const h=0.1+Math.random()*0.4;
-  const g=new THREE.Mesh(new THREE.PlaneGeometry(0.08,h), grassMat);
-  g.position.set(Math.cos(a)*r, h/2, Math.sin(a)*r);
-  g.rotation.y=Math.random()*Math.PI;
-  g.receiveShadow=true;
-  scene.add(g);
+// ── Grass billboards ──────────────────────────────────────────────────────────
+const grassTex=makeTex(64,128,(ctx,w,h)=>{
+  // Transparent background
+  ctx.clearRect(0,0,w,h);
+  for(let b=0;b<4;b++){
+    const bx=10+b*12,bw=5+Math.random()*6;
+    const g=ctx.createLinearGradient(bx,h,bx,0);
+    g.addColorStop(0,'rgba(20,50,5,0.9)');g.addColorStop(0.6,'rgba(50,100,15,0.85)');g.addColorStop(1,'rgba(80,140,20,0)');
+    ctx.fillStyle=g;ctx.fillRect(bx,0,bw,h);
+  }
+});
+grassTex.repeat.set(1,1);
+const grassMat=new THREE.MeshBasicMaterial({map:grassTex,side:THREE.DoubleSide,transparent:true,alphaTest:0.3,depthWrite:false});
+const PANEL_ZONES=[{x:0,z:-6,r:5},{x:-6.5,z:0,r:4.5},{x:6.5,z:0,r:4.5},{x:-5,z:6.5,r:4.5},{x:5,z:6.5,r:4.5},{x:0,z:0,r:4}];
+function tooClose(tx,tz,minR=0){return PANEL_ZONES.some(p=>{const dx=tx-p.x,dz=tz-p.z;return Math.sqrt(dx*dx+dz*dz)<p.r+minR;});}
+for(let i=0;i<500;i++){
+  const a=Math.random()*Math.PI*2,r=1+Math.random()*28;
+  const gx=Math.cos(a)*r,gz=Math.sin(a)*r;
+  if(tooClose(gx,gz,1))continue;
+  const h=0.2+Math.random()*0.6;
+  const gm=new THREE.Mesh(new THREE.PlaneGeometry(0.25,h),grassMat);
+  gm.position.set(gx,h/2,gz);gm.rotation.y=Math.random()*Math.PI;scene.add(gm);
+  const gm2=new THREE.Mesh(new THREE.PlaneGeometry(0.25,h),grassMat);
+  gm2.position.set(gx,h/2,gz);gm2.rotation.y=gm.rotation.y+Math.PI/2;scene.add(gm2);
 }
 
-// Stones on ground
-const stoneMat = new THREE.MeshStandardMaterial({color:0x1a2a1a, roughness:0.9, metalness:0.05});
-for(let i=0;i<30;i++){
-  const a=Math.random()*Math.PI*2, r=2+Math.random()*25;
-  const s=0.1+Math.random()*0.35;
-  const geo=new THREE.SphereGeometry(s,6,5);
-  const st=new THREE.Mesh(geo,stoneMat);
-  st.position.set(Math.cos(a)*r, s*0.4, Math.sin(a)*r);
-  st.scale.set(1, 0.5+Math.random()*0.4, 0.8+Math.random()*0.4);
-  st.rotation.y=Math.random()*Math.PI;
-  st.castShadow=true; st.receiveShadow=true;
-  scene.add(st);
+// ── Rocks ─────────────────────────────────────────────────────────────────────
+const rockTex=makeTex(256,256,(ctx,w,h)=>{
+  ctx.fillStyle='#2a2a22';ctx.fillRect(0,0,w,h);
+  for(let i=0;i<800;i++){
+    const v=Math.floor(28+Math.random()*40);ctx.fillStyle=`rgb(${v+2},${v},${v-3})`;
+    ctx.fillRect(Math.random()*w,Math.random()*h,2+Math.random()*5,2+Math.random()*4);
+  }
+  for(let i=0;i<8;i++){
+    ctx.strokeStyle=`rgba(15,15,10,0.4)`;ctx.lineWidth=1+Math.random()*2;
+    ctx.beginPath();ctx.moveTo(Math.random()*w,0);ctx.lineTo(Math.random()*w,h);ctx.stroke();
+  }
+});
+rockTex.repeat.set(1,1);
+const rockMat=new THREE.MeshStandardMaterial({map:rockTex,roughness:0.9,metalness:0.05});
+for(let i=0;i<35;i++){
+  const a=Math.random()*Math.PI*2,r=2+Math.random()*26;
+  const rx=Math.cos(a)*r,rz=Math.sin(a)*r;
+  if(tooClose(rx,rz,1.5))continue;
+  const s=0.2+Math.random()*1;
+  const geo=new THREE.SphereGeometry(s,7,5);
+  const rock=new THREE.Mesh(geo,rockMat);
+  rock.position.set(rx,s*0.3,rz);rock.scale.set(1,0.4+Math.random()*0.4,0.8+Math.random()*0.4);
+  rock.rotation.y=Math.random()*Math.PI;rock.castShadow=true;rock.receiveShadow=true;scene.add(rock);
 }
 
-// ── Tree Builder ─────────────────────────────────────────────────────────────
-function makeTree(x, z, scale=1, variant=0){
-  const group = new THREE.Group();
+// ── Trees ─────────────────────────────────────────────────────────────────────
+barkTex.repeat.set(2,4);barkRough.repeat.set(2,4);
+leafTex.repeat.set(2,2);
 
-  // Trunk
-  const trunkH = (3+Math.random()*3)*scale;
-  const trunkR = (0.18+Math.random()*0.12)*scale;
-  const trunkColors=[0x1a0f05,0x150d04,0x1f1208,0x1a1005];
-  const trunkMat = new THREE.MeshStandardMaterial({color:trunkColors[variant%4], roughness:1, metalness:0});
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(trunkR*0.6, trunkR, trunkH, 8), trunkMat);
-  trunk.position.y = trunkH/2;
-  trunk.castShadow=true; trunk.receiveShadow=true;
-  group.add(trunk);
+function makeTree(x,z,scale,variant){
+  const group=new THREE.Group();
+  const trunkH=(3.5+Math.random()*3)*scale;
+  const trunkR=(0.16+Math.random()*0.1)*scale;
 
-  // Foliage layers (stacked cones)
-  const leafColors=[0x0d2a06,0x0a2005,0x112b07,0x0e2507,0x163005,0x0f2808];
-  const leafMat = new THREE.MeshStandardMaterial({
-    color:leafColors[Math.floor(Math.random()*leafColors.length)],
-    roughness:1, metalness:0,
-    emissive:new THREE.Color(0x010a01), emissiveIntensity:0.3
-  });
+  // Trunk — textured bark
+  const trunkMat=new THREE.MeshStandardMaterial({map:barkTex,roughnessMap:barkRough,roughness:0.95,metalness:0});
+  const trunkGeo=new THREE.CylinderGeometry(trunkR*0.55,trunkR,trunkH,10);
+  const trunk=new THREE.Mesh(trunkGeo,trunkMat);
+  trunk.position.y=trunkH/2;trunk.castShadow=true;trunk.receiveShadow=true;group.add(trunk);
 
-  if(variant < 3){
-    // Pine/conifer style
-    const layers = 3+Math.floor(Math.random()*3);
-    for(let l=0;l<layers;l++){
-      const t=l/layers;
-      const coneR=(1.2-t*0.5)*(1.2+Math.random()*0.4)*scale;
-      const coneH=(1.5+Math.random()*0.8)*scale;
-      const cone=new THREE.Mesh(new THREE.ConeGeometry(coneR,coneH,10), leafMat.clone());
-      cone.position.y = trunkH*(0.4+t*0.55)+coneH*0.3;
-      cone.castShadow=true;
-      group.add(cone);
-    }
-  } else {
-    // Round canopy style
-    const layers=2+Math.floor(Math.random()*2);
-    for(let l=0;l<layers;l++){
-      const t=l/layers;
-      const r=(1.5-t*0.3)*(0.9+Math.random()*0.5)*scale;
-      const sphere=new THREE.Mesh(new THREE.SphereGeometry(r,10,8), leafMat.clone());
-      sphere.position.y = trunkH*0.8+l*r*0.7;
-      sphere.scale.y=0.7+Math.random()*0.3;
-      sphere.castShadow=true;
-      group.add(sphere);
-    }
+  // Exposed roots
+  for(let r=0;r<3;r++){
+    const ra=(r/3)*Math.PI*2+Math.random()*0.5;
+    const rootGeo=new THREE.CylinderGeometry(trunkR*0.15,trunkR*0.25,0.5*scale,6);
+    const root=new THREE.Mesh(rootGeo,trunkMat);
+    root.position.set(Math.cos(ra)*trunkR*1.4,0.15,Math.sin(ra)*trunkR*1.4);
+    root.rotation.z=Math.cos(ra)*0.4;root.rotation.x=Math.sin(ra)*0.4;
+    root.castShadow=true;group.add(root);
   }
 
-  group.position.set(x, 0, z);
-  group.rotation.y=Math.random()*Math.PI*2;
-  scene.add(group);
-}
-
-// Panel clear zones — no trees within this radius of any panel
-const PANEL_ZONES=[
-  {x:0,   z:-6,   r:5.0},   // hero
-  {x:-6.5,z:0,    r:4.5},   // skills
-  {x:6.5, z:0,    r:4.5},   // exp
-  {x:-5,  z:6.5,  r:4.5},   // certs
-  {x:5,   z:6.5,  r:4.5},   // edu
-  {x:0,   z:0,    r:4.0},   // center (player start)
-];
-function tooCloseToPanel(tx, tz){
-  return PANEL_ZONES.some(p=>{
-    const dx=tx-p.x, dz=tz-p.z;
-    return Math.sqrt(dx*dx+dz*dz) < p.r;
+  // Foliage — textured leaves with alpha
+  const foliageTex=makeTex(256,256,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const shades=['#2d6810','#356012','#285808','#3a7015','#1e5006'];
+    for(let l=0;l<40;l++){
+      const lx=Math.random()*w,ly=Math.random()*h,lr=8+Math.random()*24;
+      ctx.fillStyle=shades[Math.floor(Math.random()*shades.length)];
+      ctx.globalAlpha=0.7+Math.random()*0.3;
+      ctx.beginPath();ctx.ellipse(lx,ly,lr,lr*0.65,Math.random()*Math.PI,0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    // Vein overlay
+    ctx.strokeStyle='rgba(15,45,5,0.15)';ctx.lineWidth=0.8;
+    for(let v=0;v<20;v++){
+      ctx.beginPath();ctx.moveTo(Math.random()*w,Math.random()*h);
+      ctx.lineTo(Math.random()*w,Math.random()*h);ctx.stroke();
+    }
   });
-}
-function safeMakeTree(tx, tz, scale, variant){
-  if(!tooCloseToPanel(tx, tz)) makeTree(tx, tz, scale, variant);
+  const leafMat=new THREE.MeshStandardMaterial({
+    map:foliageTex,roughness:0.85,metalness:0,
+    emissive:new THREE.Color(0x0a1a02),emissiveIntensity:0.15,
+    side:THREE.DoubleSide,transparent:true,alphaTest:0.1
+  });
+
+  if(variant<3){
+    // Pine — stacked cones
+    const layers=3+Math.floor(Math.random()*3);
+    for(let l=0;l<layers;l++){
+      const t=l/layers;
+      const cr=(1.4-t*0.6)*(1+Math.random()*0.3)*scale;
+      const ch=(1.6+Math.random()*0.8)*scale;
+      const cone=new THREE.Mesh(new THREE.ConeGeometry(cr,ch,10),leafMat.clone());
+      cone.position.y=trunkH*(0.35+t*0.55)+ch*0.25;
+      cone.castShadow=true;group.add(cone);
+    }
+  } else {
+    // Round canopy — layered spheres
+    for(let l=0;l<3;l++){
+      const sr=(1.3+Math.random()*0.6)*scale;
+      const sphere=new THREE.Mesh(new THREE.SphereGeometry(sr,10,8),leafMat.clone());
+      sphere.position.set((Math.random()-0.5)*0.4*scale,trunkH*0.75+l*sr*0.65,( Math.random()-0.5)*0.4*scale);
+      sphere.scale.y=0.65+Math.random()*0.25;sphere.castShadow=true;group.add(sphere);
+    }
+  }
+  group.position.set(x,0,z);group.rotation.y=Math.random()*Math.PI*2;scene.add(group);
 }
 
-// Dense forest ring — inner starts at r=10 to clear panel area
-for(let i=0;i<28;i++){
-  const a=(i/28)*Math.PI*2+Math.random()*0.25;
-  const r=10+Math.random()*3;
-  safeMakeTree(Math.cos(a)*r, Math.sin(a)*r, 0.7+Math.random()*0.5, Math.floor(Math.random()*5));
-}
-// Middle ring
-for(let i=0;i<40;i++){
-  const a=(i/40)*Math.PI*2+Math.random()*0.35;
-  const r=15+Math.random()*5;
-  safeMakeTree(Math.cos(a)*r, Math.sin(a)*r, 0.9+Math.random()*0.7, Math.floor(Math.random()*5));
-}
-// Outer ring (tall, dense)
-for(let i=0;i<55;i++){
-  const a=(i/55)*Math.PI*2+Math.random()*0.45;
-  const r=22+Math.random()*7;
-  safeMakeTree(Math.cos(a)*r, Math.sin(a)*r, 1.1+Math.random()*0.9, Math.floor(Math.random()*5));
-}
-// Scattered fill — only beyond r=10
-for(let i=0;i<50;i++){
-  const a=Math.random()*Math.PI*2;
-  const r=10+Math.random()*18;
-  safeMakeTree(Math.cos(a)*r, Math.sin(a)*r, 0.6+Math.random()*1.1, Math.floor(Math.random()*5));
-}
+// Place trees with clear zones
+function safeMakeTree(tx,tz,sc,v){if(!tooClose(tx,tz,2.5))makeTree(tx,tz,sc,v);}
+for(let i=0;i<30;i++){const a=(i/30)*Math.PI*2+Math.random()*0.25;const r=10+Math.random()*3;safeMakeTree(Math.cos(a)*r,Math.sin(a)*r,0.75+Math.random()*0.5,Math.floor(Math.random()*5));}
+for(let i=0;i<42;i++){const a=(i/42)*Math.PI*2+Math.random()*0.35;const r=15+Math.random()*5;safeMakeTree(Math.cos(a)*r,Math.sin(a)*r,0.9+Math.random()*0.8,Math.floor(Math.random()*5));}
+for(let i=0;i<55;i++){const a=(i/55)*Math.PI*2+Math.random()*0.4;const r=22+Math.random()*8;safeMakeTree(Math.cos(a)*r,Math.sin(a)*r,1.1+Math.random()*1.0,Math.floor(Math.random()*5));}
+for(let i=0;i<50;i++){const a=Math.random()*Math.PI*2;const r=10+Math.random()*20;safeMakeTree(Math.cos(a)*r,Math.sin(a)*r,0.65+Math.random()*1.2,Math.floor(Math.random()*5));}
 
-// ── Firefly particles ────────────────────────────────────────────────────────
-const fpCount=200;
-const fpGeo=new THREE.BufferGeometry();
-const fpPos=new Float32Array(fpCount*3);
-const fpCol=new Float32Array(fpCount*3);
+// ── Firefly particles ─────────────────────────────────────────────────────────
+const fpCount=200;const fpGeo=new THREE.BufferGeometry();
+const fpPos=new Float32Array(fpCount*3),fpCol=new Float32Array(fpCount*3);
 for(let i=0;i<fpCount;i++){
-  const a=Math.random()*Math.PI*2, r=2+Math.random()*20;
-  fpPos[i*3]=Math.cos(a)*r; fpPos[i*3+1]=0.3+Math.random()*4; fpPos[i*3+2]=Math.sin(a)*r;
-  fpCol[i*3]=0.4+Math.random()*0.3; fpCol[i*3+1]=0.8+Math.random()*0.2; fpCol[i*3+2]=0.1+Math.random()*0.2;
+  const a=Math.random()*Math.PI*2,r=3+Math.random()*20;
+  fpPos[i*3]=Math.cos(a)*r;fpPos[i*3+1]=0.3+Math.random()*4;fpPos[i*3+2]=Math.sin(a)*r;
+  fpCol[i*3]=1;fpCol[i*3+1]=0.85+Math.random()*0.15;fpCol[i*3+2]=0.2+Math.random()*0.3;
 }
 fpGeo.setAttribute('position',new THREE.BufferAttribute(fpPos,3));
 fpGeo.setAttribute('color',new THREE.BufferAttribute(fpCol,3));
-const fpMat=new THREE.PointsMaterial({size:0.06,vertexColors:true,transparent:true,opacity:0.85,sizeAttenuation:true});
-scene.add(new THREE.Points(fpGeo,fpMat));
+scene.add(new THREE.Points(fpGeo,new THREE.PointsMaterial({size:0.06,vertexColors:true,transparent:true,opacity:0.9,sizeAttenuation:true})));
 
-// ── Mist particles ───────────────────────────────────────────────────────────
-const mistCount=120;
-const mistGeo=new THREE.BufferGeometry();
-const mistPos=new Float32Array(mistCount*3);
-for(let i=0;i<mistCount;i++){
-  const a=Math.random()*Math.PI*2, r=3+Math.random()*18;
-  mistPos[i*3]=Math.cos(a)*r; mistPos[i*3+1]=Math.random()*1.5; mistPos[i*3+2]=Math.sin(a)*r;
+// ── Mist planes ───────────────────────────────────────────────────────────────
+const mistTex=makeTex(256,256,(ctx,w,h)=>{
+  const g=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,w*0.5);
+  g.addColorStop(0,'rgba(180,220,140,0.18)');g.addColorStop(0.5,'rgba(140,190,100,0.06)');g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+});
+const mistMat=new THREE.MeshBasicMaterial({map:mistTex,transparent:true,depthWrite:false,side:THREE.DoubleSide});
+for(let i=0;i<15;i++){
+  const a=Math.random()*Math.PI*2,r=3+Math.random()*18;
+  const mist=new THREE.Mesh(new THREE.PlaneGeometry(4+Math.random()*6,1.5+Math.random()*2),mistMat.clone());
+  mist.position.set(Math.cos(a)*r,0.2+Math.random()*0.6,Math.sin(a)*r);
+  mist.rotation.y=Math.random()*Math.PI;mist.rotation.x=-0.1+Math.random()*0.2;scene.add(mist);
 }
-mistGeo.setAttribute('position',new THREE.BufferAttribute(mistPos,3));
-const mistMat=new THREE.PointsMaterial({size:0.8,color:0x3a5a2a,transparent:true,opacity:0.12,sizeAttenuation:true,depthWrite:false});
-scene.add(new THREE.Points(mistGeo,mistMat));
 
 // ── Panel canvas textures ─────────────────────────────────────────────────────
 const SKS=[['SolidWorks',0.92],['AutoCAD',0.90],['CATIA V5',0.88],['Fusion 360',0.78],['Creo',0.75],['Inventor',0.72],['Photoshop',0.70],['AWS Cloud',0.68],['Excel Expert',0.82]];
 const CERTS=[['Proficient in SolidWorks','Dassault · 2022'],['Proficient in Revit BIM','Autodesk · 2026'],['Proficient in Revit MEP','Autodesk · 2022'],['Master in Auto Body Design','Dassault · 2022'],['AWS Cloud Foundations','Amazon · 2025'],['AutoCAD Certified Pro','Autodesk · Global']];
 const EDUS=[['B.E. Mechanical Engineering','Kings College of Engg · Anna Univ · 2017','6.40'],['Higher Secondary (XII)','Sowdambikaa Mat. School · 68% · 2013','68%'],['Secondary (X)','Govt. Boys Hr. Sec. School · 66% · 2010','66%']];
 
-function rr(ctx,x,y,w,h,r){
-  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);
-  ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);ctx.lineTo(x+r,y+h);
-  ctx.arcTo(x,y+h,x,y+h-r,r);ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();
-}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();}
 
-function drawPanel(id, W, H){
-  const cv2=document.createElement('canvas'); cv2.width=W; cv2.height=H;
+function drawPanel(id,W,H){
+  const cv2=document.createElement('canvas');cv2.width=W;cv2.height=H;
   const ctx=cv2.getContext('2d');
-  const green='#7fff7f', lgreen='rgba(100,220,100,0.55)', dgreen='rgba(80,180,80,0.25)';
-  const white='rgba(220,245,220,0.92)', dim='rgba(120,190,120,0.52)';
-
-  // Glass background
+  const green='#a8e063',lg='rgba(140,210,60,0.55)',dg='rgba(100,180,40,0.25)';
+  const white='rgba(230,250,210,0.92)',dim='rgba(140,200,100,0.50)';
+  // Frosted glass background
   const bg=ctx.createLinearGradient(0,0,0,H);
-  bg.addColorStop(0,'rgba(5,20,5,0.96)'); bg.addColorStop(1,'rgba(3,12,3,0.96)');
-  rr(ctx,0,0,W,H,14); ctx.fillStyle=bg; ctx.fill();
-
-  // Top glow border
-  ctx.strokeStyle='rgba(100,220,100,0.6)'; ctx.lineWidth=2;
-  ctx.beginPath(); ctx.moveTo(14,1); ctx.lineTo(W-14,1); ctx.stroke();
-  // Outer border
-  ctx.strokeStyle='rgba(80,180,80,0.2)'; ctx.lineWidth=1.5;
-  rr(ctx,1,1,W-2,H-2,14); ctx.stroke();
+  bg.addColorStop(0,'rgba(8,22,4,0.97)');bg.addColorStop(1,'rgba(5,14,2,0.97)');
+  rr(ctx,0,0,W,H,14);ctx.fillStyle=bg;ctx.fill();
+  // Subtle wood grain texture overlay
+  for(let i=0;i<30;i++){
+    ctx.strokeStyle=`rgba(20,40,8,${0.03+Math.random()*0.04})`;ctx.lineWidth=1+Math.random()*2;
+    ctx.beginPath();ctx.moveTo(0,Math.random()*H);ctx.lineTo(W,Math.random()*H+Math.random()*20-10);ctx.stroke();
+  }
+  ctx.strokeStyle='rgba(140,210,60,0.55)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(14,1);ctx.lineTo(W-14,1);ctx.stroke();
+  ctx.strokeStyle='rgba(100,180,40,0.18)';ctx.lineWidth=1.5;rr(ctx,1,1,W-2,H-2,14);ctx.stroke();
 
   if(id==='hero'){
-    // Name
-    ctx.font='bold 50px Orbitron, monospace'; ctx.fillStyle=green; ctx.textAlign='center';
-    ctx.shadowColor='rgba(100,255,100,0.5)'; ctx.shadowBlur=22;
-    ctx.fillText('SENTHIL NATHAN A', W/2, H*0.27); ctx.shadowBlur=0;
-    // Divider
-    ctx.strokeStyle=dgreen; ctx.lineWidth=1;
-    ctx.beginPath(); ctx.moveTo(W*0.15,H*0.37); ctx.lineTo(W*0.85,H*0.37); ctx.stroke();
-    // Role
-    ctx.font='400 25px Rajdhani, sans-serif'; ctx.fillStyle=lgreen;
-    ctx.fillText('CORPORATE TRAINER  //  MECHANICAL ENGINEER', W/2, H*0.47);
-    ctx.font='300 20px Rajdhani, sans-serif'; ctx.fillStyle=dim;
-    ctx.fillText('CAD/CAM  ·  Automotive Design  ·  Cloud Technology', W/2, H*0.56);
-    // Stats
-    ctx.strokeStyle='rgba(80,180,80,0.12)'; ctx.lineWidth=1;
-    ctx.beginPath(); ctx.moveTo(W*0.15,H*0.65); ctx.lineTo(W*0.85,H*0.65); ctx.stroke();
+    ctx.font='bold 48px Orbitron,monospace';ctx.fillStyle=green;ctx.textAlign='center';
+    ctx.shadowColor='rgba(140,220,50,0.5)';ctx.shadowBlur=24;ctx.fillText('SENTHIL NATHAN A',W/2,H*0.28);ctx.shadowBlur=0;
+    ctx.strokeStyle=dg;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W*0.15,H*0.38);ctx.lineTo(W*0.85,H*0.38);ctx.stroke();
+    ctx.font='400 24px Rajdhani,sans-serif';ctx.fillStyle=lg;ctx.fillText('CORPORATE TRAINER  //  MECHANICAL ENGINEER',W/2,H*0.48);
+    ctx.font='300 19px Rajdhani,sans-serif';ctx.fillStyle=dim;ctx.fillText('CAD/CAM  ·  Automotive Design  ·  Cloud Technology',W/2,H*0.57);
+    ctx.strokeStyle='rgba(100,180,40,0.1)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W*0.15,H*0.65);ctx.lineTo(W*0.85,H*0.65);ctx.stroke();
     [['7+','YEARS'],['15+','TOOLS'],['5','CERTS'],['2','ROLES']].forEach(([n,l],i)=>{
       const sx=W*(0.18+i*0.21);
-      ctx.font='bold 32px Orbitron, monospace'; ctx.fillStyle=green; ctx.textAlign='center';
-      ctx.fillText(n, sx, H*0.77);
-      ctx.font='300 16px Rajdhani, sans-serif'; ctx.fillStyle=dim;
-      ctx.fillText(l, sx, H*0.87);
+      ctx.font='bold 30px Orbitron,monospace';ctx.fillStyle=green;ctx.textAlign='center';ctx.fillText(n,sx,H*0.77);
+      ctx.font='300 15px Rajdhani,sans-serif';ctx.fillStyle=dim;ctx.fillText(l,sx,H*0.87);
     });
   }
-
   if(id==='skills'){
-    ctx.textAlign='center';
-    ctx.font='bold 28px Orbitron, monospace'; ctx.fillStyle=green; ctx.fillText('SKILLS',W/2,68);
-    ctx.strokeStyle=dgreen; ctx.lineWidth=1;
-    ctx.beginPath(); ctx.moveTo(W*0.1,88); ctx.lineTo(W*0.9,88); ctx.stroke();
+    ctx.textAlign='center';ctx.font='bold 27px Orbitron,monospace';ctx.fillStyle=green;ctx.fillText('SKILLS',W/2,66);
+    ctx.strokeStyle=dg;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W*0.1,86);ctx.lineTo(W*0.9,86);ctx.stroke();
     SKS.forEach(([name,pct],i)=>{
-      const y=125+i*65;
-      ctx.font='500 21px Rajdhani, sans-serif'; ctx.fillStyle=white; ctx.textAlign='left';
-      ctx.fillText(name, W*0.08, y);
-      const tx=W*0.08, tw=W*0.72, ty2=y+13;
-      ctx.fillStyle='rgba(80,180,80,0.07)'; rr(ctx,tx,ty2,tw,8,4); ctx.fill();
-      const grad=ctx.createLinearGradient(tx,0,tx+tw*pct,0);
-      grad.addColorStop(0,'rgba(80,200,80,0.4)'); grad.addColorStop(1,green);
-      ctx.fillStyle=grad; rr(ctx,tx,ty2,tw*pct,8,4); ctx.fill();
-      ctx.font='bold 17px Orbitron, monospace'; ctx.fillStyle=green; ctx.textAlign='right';
-      ctx.fillText(Math.round(pct*100)+'%', W*0.94, y+4);
+      const y=122+i*64;
+      ctx.font='500 20px Rajdhani,sans-serif';ctx.fillStyle=white;ctx.textAlign='left';ctx.fillText(name,W*0.08,y);
+      ctx.fillStyle='rgba(100,180,40,0.07)';rr(ctx,W*0.08,y+12,W*0.72,8,4);ctx.fill();
+      const gr=ctx.createLinearGradient(W*0.08,0,W*0.08+W*0.72*pct,0);gr.addColorStop(0,'rgba(120,200,50,0.45)');gr.addColorStop(1,green);
+      ctx.fillStyle=gr;rr(ctx,W*0.08,y+12,W*0.72*pct,8,4);ctx.fill();
+      ctx.font='bold 16px Orbitron,monospace';ctx.fillStyle=green;ctx.textAlign='right';ctx.fillText(Math.round(pct*100)+'%',W*0.94,y+4);
     });
   }
-
   if(id==='exp'){
-    ctx.textAlign='center';
-    ctx.font='bold 26px Orbitron, monospace'; ctx.fillStyle=green; ctx.fillText('EXPERIENCE',W/2,66);
-    ctx.strokeStyle=dgreen; ctx.lineWidth=1;
-    ctx.beginPath(); ctx.moveTo(W*0.08,86); ctx.lineTo(W*0.92,86); ctx.stroke();
-    // Card 1
-    ctx.fillStyle='rgba(80,200,80,0.025)'; rr(ctx,W*0.05,104,W*0.9,235,6); ctx.fill();
-    ctx.strokeStyle='rgba(80,180,80,0.14)'; rr(ctx,W*0.05,104,W*0.9,235,6); ctx.stroke();
-    ctx.fillStyle='rgba(100,220,100,0.4)'; ctx.fillRect(W*0.05,104,3,235);
-    ctx.textAlign='left';
-    ctx.font='600 20px Orbitron, monospace'; ctx.fillStyle=white; ctx.fillText('CORPORATE TRAINER — CAD/CAM',W*0.1,136);
-    ctx.font='300 17px Rajdhani, sans-serif'; ctx.fillStyle=lgreen; ctx.fillText('Institute of Industrial Design, Pondicherry · 7 Years',W*0.1,162);
-    ['SolidWorks · CATIA V5 · AutoCAD · Creo · Fusion 360','AWS Cloud · IoT · Android Studio training','BIW · Alias Surface · Clay Modelling · Rev. Engineering'].forEach((t,i)=>{
-      ctx.font='300 16px Rajdhani, sans-serif'; ctx.fillStyle=dim; ctx.fillText('∙  '+t,W*0.1,195+i*30);
-    });
-    // Card 2
-    ctx.fillStyle='rgba(80,200,80,0.025)'; rr(ctx,W*0.05,354,W*0.9,218,6); ctx.fill();
-    ctx.strokeStyle='rgba(80,180,80,0.14)'; rr(ctx,W*0.05,354,W*0.9,218,6); ctx.stroke();
-    ctx.fillStyle='rgba(100,220,100,0.4)'; ctx.fillRect(W*0.05,354,3,218);
-    ctx.font='600 20px Orbitron, monospace'; ctx.fillStyle=white; ctx.fillText('JUNIOR ENGINEER — AUTOCAD STRUCTURAL',W*0.1,386);
-    ctx.font='300 17px Rajdhani, sans-serif'; ctx.fillStyle=lgreen; ctx.fillText('ASE Structure Design, Chennai · Feb 2021 – Jul 2022',W*0.1,412);
-    ['Telecom tower site drawings using AutoCAD','Structural drawing modification for upgrades','Radiation zone analysis for telecom sites'].forEach((t,i)=>{
-      ctx.font='300 16px Rajdhani, sans-serif'; ctx.fillStyle=dim; ctx.fillText('∙  '+t,W*0.1,445+i*30);
+    ctx.textAlign='center';ctx.font='bold 25px Orbitron,monospace';ctx.fillStyle=green;ctx.fillText('EXPERIENCE',W/2,64);
+    ctx.strokeStyle=dg;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W*0.08,84);ctx.lineTo(W*0.92,84);ctx.stroke();
+    [[102,235,'CORPORATE TRAINER — CAD/CAM','Institute of Industrial Design · 7 Years',['SolidWorks · CATIA V5 · AutoCAD · Creo · Fusion 360','AWS Cloud · IoT · Android Studio training','BIW · Alias Surface · Clay Modelling · Rev. Eng.']],
+     [352,215,'JUNIOR ENGINEER — AUTOCAD','ASE Structure Design, Chennai · 2021–2022',['Telecom tower site drawings using AutoCAD','Structural modification for tech upgrades','Radiation zone analysis for telecom sites']]].forEach(([y0,cardH,title,org,bullets])=>{
+      ctx.fillStyle='rgba(100,180,40,0.025)';rr(ctx,W*0.05,y0,W*0.9,cardH,6);ctx.fill();
+      ctx.strokeStyle='rgba(100,170,40,0.13)';rr(ctx,W*0.05,y0,W*0.9,cardH,6);ctx.stroke();
+      ctx.fillStyle='rgba(140,210,60,0.4)';ctx.fillRect(W*0.05,y0,3,cardH);
+      ctx.font='600 19px Orbitron,monospace';ctx.fillStyle=white;ctx.textAlign='left';ctx.fillText(title,W*0.1,y0+32);
+      ctx.font='300 16px Rajdhani,sans-serif';ctx.fillStyle=lg;ctx.fillText(org,W*0.1,y0+56);
+      bullets.forEach((b,bi)=>{ctx.font='300 15px Rajdhani,sans-serif';ctx.fillStyle=dim;ctx.fillText('∙  '+b,W*0.1,y0+84+bi*28);});
     });
   }
-
   if(id==='certs'){
-    ctx.textAlign='center';
-    ctx.font='bold 24px Orbitron, monospace'; ctx.fillStyle=green; ctx.fillText('CERTIFICATIONS',W/2,63);
-    ctx.strokeStyle=dgreen; ctx.lineWidth=1;
-    ctx.beginPath(); ctx.moveTo(W*0.08,83); ctx.lineTo(W*0.92,83); ctx.stroke();
+    ctx.textAlign='center';ctx.font='bold 22px Orbitron,monospace';ctx.fillStyle=green;ctx.fillText('CERTIFICATIONS',W/2,61);
+    ctx.strokeStyle=dg;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W*0.08,80);ctx.lineTo(W*0.92,80);ctx.stroke();
     CERTS.forEach(([name,org],i)=>{
-      const y=118+i*98;
-      ctx.beginPath(); ctx.arc(W*0.1,y+4,5,0,Math.PI*2); ctx.fillStyle='rgba(100,220,100,0.6)'; ctx.fill();
-      ctx.font='500 21px Rajdhani, sans-serif'; ctx.fillStyle=white; ctx.textAlign='left'; ctx.fillText(name,W*0.16,y+8);
-      ctx.font='300 17px Rajdhani, sans-serif'; ctx.fillStyle=lgreen; ctx.fillText(org,W*0.16,y+35);
-      if(i<5){ctx.strokeStyle='rgba(80,180,80,0.07)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(W*0.08,y+56); ctx.lineTo(W*0.92,y+56); ctx.stroke();}
+      const y=114+i*96;
+      ctx.beginPath();ctx.arc(W*0.1,y+5,4.5,0,Math.PI*2);ctx.fillStyle='rgba(140,210,60,0.65)';ctx.fill();
+      ctx.font='500 20px Rajdhani,sans-serif';ctx.fillStyle=white;ctx.textAlign='left';ctx.fillText(name,W*0.17,y+10);
+      ctx.font='300 16px Rajdhani,sans-serif';ctx.fillStyle=lg;ctx.fillText(org,W*0.17,y+34);
+      if(i<5){ctx.strokeStyle='rgba(100,180,40,0.07)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W*0.08,y+55);ctx.lineTo(W*0.92,y+55);ctx.stroke();}
     });
   }
-
   if(id==='edu'){
-    ctx.textAlign='center';
-    ctx.font='bold 22px Orbitron, monospace'; ctx.fillStyle=green; ctx.fillText('EDUCATION',W/2,56);
-    ctx.strokeStyle=dgreen; ctx.lineWidth=1;
-    ctx.beginPath(); ctx.moveTo(W*0.08,74); ctx.lineTo(W*0.92,74); ctx.stroke();
+    ctx.textAlign='center';ctx.font='bold 21px Orbitron,monospace';ctx.fillStyle=green;ctx.fillText('EDUCATION',W/2,54);
+    ctx.strokeStyle=dg;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W*0.08,72);ctx.lineTo(W*0.92,72);ctx.stroke();
     EDUS.forEach(([t,s,g],i)=>{
-      const y=97+i*92;
-      ctx.font='500 19px Orbitron, monospace'; ctx.fillStyle=white; ctx.textAlign='left'; ctx.fillText(t,W*0.07,y+10);
-      ctx.font='300 16px Rajdhani, sans-serif'; ctx.fillStyle=dim; ctx.fillText(s,W*0.07,y+35);
-      ctx.font='bold 28px Orbitron, monospace'; ctx.fillStyle=green; ctx.textAlign='right'; ctx.fillText(g,W*0.93,y+20);
-      if(i<2){ctx.strokeStyle='rgba(80,180,80,0.07)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(W*0.08,y+55); ctx.lineTo(W*0.92,y+55); ctx.stroke();}
+      const y=94+i*90;
+      ctx.font='500 18px Orbitron,monospace';ctx.fillStyle=white;ctx.textAlign='left';ctx.fillText(t,W*0.07,y+10);
+      ctx.font='300 15px Rajdhani,sans-serif';ctx.fillStyle=dim;ctx.fillText(s,W*0.07,y+34);
+      ctx.font='bold 26px Orbitron,monospace';ctx.fillStyle=green;ctx.textAlign='right';ctx.fillText(g,W*0.93,y+20);
+      if(i<2){ctx.strokeStyle='rgba(100,180,40,0.07)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W*0.08,y+54);ctx.lineTo(W*0.92,y+54);ctx.stroke();}
     });
-    ctx.textAlign='center';
-    ctx.font='bold 18px Orbitron, monospace'; ctx.fillStyle=green; ctx.fillText('CONTACT',W/2,380);
-    ctx.strokeStyle=dgreen; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(W*0.15,398); ctx.lineTo(W*0.85,398); ctx.stroke();
-    [['@','senthilnathan148@gmail.com'],['☏','+91 8220455877'],['in','linkedin.com/in/Senthil-nathan'],['⌖','Pondicherry, Tamil Nadu']].forEach(([ic,t],i)=>{
-      ctx.font='300 18px Rajdhani, sans-serif'; ctx.fillStyle='rgba(80,200,80,0.5)'; ctx.textAlign='left'; ctx.fillText(ic,W*0.08,432+i*44);
-      ctx.fillStyle='rgba(150,220,150,0.7)'; ctx.fillText(t,W*0.18,432+i*44);
+    ctx.textAlign='center';ctx.font='bold 18px Orbitron,monospace';ctx.fillStyle=green;ctx.fillText('CONTACT',W/2,376);
+    ctx.strokeStyle=dg;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W*0.15,392);ctx.lineTo(W*0.85,392);ctx.stroke();
+    [['@','senthilnathan148@gmail.com'],['☏','+91 8220455877'],['in','linkedin.com/in/Senthil-nathan'],['⌖','Pondicherry, Tamil Nadu']].forEach(([ic,tx],i)=>{
+      ctx.font='300 17px Rajdhani,sans-serif';ctx.fillStyle='rgba(120,190,50,0.5)';ctx.textAlign='left';ctx.fillText(ic,W*0.08,426+i*42);
+      ctx.fillStyle='rgba(190,240,150,0.7)';ctx.fillText(tx,W*0.18,426+i*42);
     });
   }
-
-  const tex=new THREE.CanvasTexture(cv2); tex.needsUpdate=true; return tex;
+  const tex=new THREE.CanvasTexture(cv2);tex.needsUpdate=true;return tex;
 }
 
 // ── 3D Panels ─────────────────────────────────────────────────────────────────
 const PANEL_CFG=[
-  {id:'hero',   pos:[0,2,-6],     rot:[0,0,0],              w:5.5,h:3.0},
-  {id:'skills', pos:[-6.5,2,0],   rot:[0,Math.PI*0.32,0],   w:3.8,h:5.5},
-  {id:'exp',    pos:[6.5,2,0],    rot:[0,-Math.PI*0.32,0],  w:4.4,h:5.5},
-  {id:'certs',  pos:[-5,2,6.5],   rot:[0,Math.PI*0.65,0],   w:3.6,h:5.0},
-  {id:'edu',    pos:[5,2,6.5],    rot:[0,-Math.PI*0.65,0],  w:4.0,h:5.0},
+  {id:'hero',  pos:[0,2,-6],    rot:[0,0,0],             w:5.5,h:3.0},
+  {id:'skills',pos:[-6.5,2,0],  rot:[0,Math.PI*0.32,0],  w:3.8,h:5.5},
+  {id:'exp',   pos:[6.5,2,0],   rot:[0,-Math.PI*0.32,0], w:4.4,h:5.5},
+  {id:'certs', pos:[-5,2,6.5],  rot:[0,Math.PI*0.65,0],  w:3.6,h:5.0},
+  {id:'edu',   pos:[5,2,6.5],   rot:[0,-Math.PI*0.65,0], w:4.0,h:5.0},
 ];
-
+// Wooden sign board texture
+const woodTex=makeTex(256,256,(ctx,w,h)=>{
+  ctx.fillStyle='#3a1e08';ctx.fillRect(0,0,w,h);
+  for(let i=0;i<60;i++){const y=Math.random()*h;ctx.strokeStyle=`rgba(${Math.floor(20+Math.random()*30)},${Math.floor(10+Math.random()*15)},${Math.floor(2+Math.random()*5)},0.4)`;ctx.lineWidth=1+Math.random()*3;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y+(Math.random()-0.5)*10);ctx.stroke();}
+});
+woodTex.repeat.set(1,1);
+const woodMat=new THREE.MeshStandardMaterial({map:woodTex,roughness:0.95,metalness:0});
 const panelMeshes=[];
 PANEL_CFG.forEach(pd=>{
-  const pxW=Math.round(pd.w*240), pxH=Math.round(pd.h*240);
-  const tex=drawPanel(pd.id, pxW, pxH);
-
-  // Glass backing (slightly larger, transparent)
-  const backMat=new THREE.MeshStandardMaterial({
-    color:0x0a1f0a, transparent:true, opacity:0.7,
-    roughness:0.05, metalness:0.2,
-    emissive:new THREE.Color(0x030a03), emissiveIntensity:0.2
-  });
-  const back=new THREE.Mesh(new THREE.PlaneGeometry(pd.w+0.04, pd.h+0.04), backMat);
-
-  // Panel face
-  const mat=new THREE.MeshStandardMaterial({
-    map:tex, transparent:true, opacity:0.97,
-    roughness:0.08, metalness:0.15,
-    emissive:new THREE.Color(0x010a01), emissiveIntensity:0.12,
-    side:THREE.FrontSide
-  });
-  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(pd.w, pd.h), mat);
-  mesh.position.z=0.01;
-
-  // Panel group
+  const pxW=Math.round(pd.w*240),pxH=Math.round(pd.h*240);
+  const tex=drawPanel(pd.id,pxW,pxH);
+  const panelMat=new THREE.MeshStandardMaterial({map:tex,transparent:true,opacity:0.96,roughness:0.08,metalness:0.1,emissive:new THREE.Color(0x050e01),emissiveIntensity:0.1,side:THREE.FrontSide});
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(pd.w,pd.h),panelMat);
+  mesh.userData={id:pd.id};
   const group=new THREE.Group();
-  group.add(back); group.add(mesh);
-
-  // Top accent bar (green glow)
-  const barMat=new THREE.MeshStandardMaterial({
-    color:0x7fff7f, emissive:new THREE.Color(0x336633), emissiveIntensity:1.5,
-    roughness:0.2
+  // Wooden frame
+  const fw=pd.w+0.18,fh=pd.h+0.18;
+  [[0,fh/2,0,fw,0.12,0.06],[0,-fh/2,0,fw,0.12,0.06],[-fw/2,0,0,0.12,fh,0.06],[fw/2,0,0,0.12,fh,0.06]].forEach(([fx,fy,fz,bw,bh,bd])=>{
+    const fb=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),woodMat);fb.position.set(fx,fy,fz-0.04);fb.castShadow=true;group.add(fb);
   });
-  const bar=new THREE.Mesh(new THREE.BoxGeometry(pd.w-0.1, 0.025, 0.02), barMat);
-  bar.position.set(0, pd.h/2+0.002, 0.01);
-  group.add(bar);
-
-  // Wood frame (natural look)
-  const frameMat=new THREE.MeshStandardMaterial({color:0x1a0f05, roughness:0.9, metalness:0.05});
-  [[0,pd.h/2,0.005,pd.w,0.06],[0,-pd.h/2,0.005,pd.w,0.06],[-pd.w/2,0,0.005,0.06,pd.h],[pd.w/2,0,0.005,0.06,pd.h]].forEach(([fx,fy,fz,fw,fh])=>{
-    const frame=new THREE.Mesh(new THREE.BoxGeometry(fw+0.06,fh+0.06,0.04), frameMat);
-    frame.position.set(fx,fy,fz-0.02);
-    group.add(frame);
+  // Corner joints
+  [[-fw/2,-fh/2],[fw/2,-fh/2],[-fw/2,fh/2],[fw/2,fh/2]].forEach(([cx,cy])=>{
+    const corner=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.18,0.1),woodMat);corner.position.set(cx,cy,-0.01);group.add(corner);
   });
-
-  // Sign post (wooden pole below panel)
+  group.add(mesh);
+  // Wooden post
   if(pd.id!=='hero'){
-    const postMat=new THREE.MeshStandardMaterial({color:0x1a0f05, roughness:0.95});
-    const post=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.05,pd.pos[1]+1,8), postMat);
-    post.position.set(0,-(pd.h/2+pd.pos[1]/2+0.5),0);
-    post.castShadow=true;
-    group.add(post);
+    const postH=pd.pos[1]+1.5;
+    const post=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.07,postH,8),woodMat);
+    post.position.set(0,-(pd.h/2+postH/2+0.05),0);post.castShadow=true;group.add(post);
+    // Post bottom spike
+    const spike=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.3,8),woodMat);
+    spike.position.set(0,-(pd.h/2+postH+0.2),0);spike.rotation.x=Math.PI;group.add(spike);
   }
-
-  group.position.set(...pd.pos);
-  group.rotation.set(...pd.rot);
-  group.userData={id:pd.id, baseY:pd.pos[1]};
-  group.castShadow=true;
-  scene.add(group);
-  panelMeshes.push(mesh); // only face mesh for raycasting
+  group.position.set(...pd.pos);group.rotation.set(...pd.rot);group.userData={id:pd.id,baseY:pd.pos[1]};
+  group.castShadow=true;scene.add(group);panelMeshes.push(mesh);
 });
 
-// ── Camera Rig ────────────────────────────────────────────────────────────────
-const cameraRig=new THREE.Group();
-cameraRig.add(camera);
-scene.add(cameraRig);
-cameraRig.position.set(0,0,6);
-camera.position.set(0,1.6,0);
-
-let camYaw=0, camPitch=0.06;
-let drag=false, lx=0, ly=0, lastAct=Date.now();
+// ── Camera Rig ─────────────────────────────────────────────────────────────────
+const cameraRig=new THREE.Group();cameraRig.add(camera);scene.add(cameraRig);
+cameraRig.position.set(0,0,6);camera.position.set(0,1.6,0);
+let camYaw=0,camPitch=0.05,drag=false,lx=0,ly=0,lastAct=Date.now();
 const cvEl=renderer.domElement;
 cvEl.addEventListener('mousedown',e=>{drag=true;lx=e.clientX;ly=e.clientY;lastAct=Date.now();});
 window.addEventListener('mouseup',()=>drag=false);
-window.addEventListener('mousemove',e=>{
-  if(!drag)return;
-  camYaw-=(e.clientX-lx)*0.005; camPitch=Math.max(-0.5,Math.min(0.45,camPitch-(e.clientY-ly)*0.004));
-  lx=e.clientX;ly=e.clientY;lastAct=Date.now();
-});
-cvEl.addEventListener('wheel',e=>{
-  cameraRig.position.x+=Math.sin(camYaw)*(-e.deltaY)*0.008;
-  cameraRig.position.z+=Math.cos(camYaw)*(-e.deltaY)*0.008;
-  lastAct=Date.now();
-},{passive:true});
+window.addEventListener('mousemove',e=>{if(!drag)return;camYaw-=(e.clientX-lx)*0.005;camPitch=Math.max(-0.5,Math.min(0.45,camPitch-(e.clientY-ly)*0.004));lx=e.clientX;ly=e.clientY;lastAct=Date.now();});
+cvEl.addEventListener('wheel',e=>{cameraRig.position.x+=Math.sin(camYaw)*(-e.deltaY)*0.008;cameraRig.position.z+=Math.cos(camYaw)*(-e.deltaY)*0.008;lastAct=Date.now();},{passive:true});
 cvEl.addEventListener('touchstart',e=>{drag=true;lx=e.touches[0].clientX;ly=e.touches[0].clientY;},{passive:true});
 window.addEventListener('touchend',()=>drag=false);
-window.addEventListener('touchmove',e=>{
-  if(!drag)return;
-  camYaw-=(e.touches[0].clientX-lx)*0.005; camPitch=Math.max(-0.5,Math.min(0.45,camPitch-(e.touches[0].clientY-ly)*0.004));
-  lx=e.touches[0].clientX;ly=e.touches[0].clientY;
-},{passive:true});
-
-const raycaster=new THREE.Raycaster();
-const mouse=new THREE.Vector2();
+window.addEventListener('touchmove',e=>{if(!drag)return;camYaw-=(e.touches[0].clientX-lx)*0.005;camPitch=Math.max(-0.5,Math.min(0.45,camPitch-(e.touches[0].clientY-ly)*0.004));lx=e.touches[0].clientX;ly=e.touches[0].clientY;},{passive:true});
+const raycaster=new THREE.Raycaster();const mouse=new THREE.Vector2();
 cvEl.addEventListener('click',e=>{
-  if(flyState==='viewing'){closeP();return;}
-  if(flyState!=='free')return;
-  mouse.x=(e.clientX/window.innerWidth)*2-1; mouse.y=-(e.clientY/window.innerHeight)*2+1;
-  raycaster.setFromCamera(mouse,camera);
-  const hits=raycaster.intersectObjects(panelMeshes,false);
+  if(flyState==='viewing'){closeP();return;}if(flyState!=='free')return;
+  mouse.x=(e.clientX/window.innerWidth)*2-1;mouse.y=-(e.clientY/window.innerHeight)*2+1;
+  raycaster.setFromCamera(mouse,camera);const hits=raycaster.intersectObjects(panelMeshes,false);
   if(hits.length>0){const id=hits[0].object.userData?.id;if(id&&id!=='hero')openP(id);}
 });
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeP();});
 
-
-// ── WebXR ─────────────────────────────────────────────────────────────────────
-let xrSession=null, vrActive=false;
+// ── WebXR ──────────────────────────────────────────────────────────────────────
+let xrSession=null,vrActive=false;
 const ctrl={left:{ax:0,ay:0,trigger:false,prevTrig:false},right:{ax:0,ay:0,trigger:false,prevTrig:false}};
 let snapCooldown=0;
-
 async function initXR(){
-  const st=document.getElementById('vr-status');
-  const vb=document.getElementById('vr-btn');
+  const st=document.getElementById('vr-status'),vb=document.getElementById('vr-btn');
   st.style.display='block';
-  if(!navigator.xr){
-    st.textContent='Open in Meta Quest Browser for VR';
-    return;
-  }
-  try{
-    const ok=await navigator.xr.isSessionSupported('immersive-vr');
-    if(ok){
-      vb.style.display='block';
-      st.textContent='◉ VR READY — CLICK ENTER VR';
-    } else {
-      st.textContent='VR not supported on this device';
-    }
-  }catch(e){
-    st.textContent='WebXR check failed: '+e.message;
-  }
+  if(!navigator.xr){st.textContent='Open in Meta Quest Browser for VR';return;}
+  try{const ok=await navigator.xr.isSessionSupported('immersive-vr');if(ok){vb.style.display='block';st.textContent='◉ VR READY — CLICK ENTER VR';}else st.textContent='VR not supported on this device';}
+  catch(e){st.textContent='WebXR: '+e.message;}
 }
 async function enterVR(){
   if(vrActive){xrSession&&xrSession.end();return;}
   try{
-    // Enable XR on renderer BEFORE requesting session
     renderer.xr.enabled=true;
-    xrSession=await navigator.xr.requestSession('immersive-vr',{
-      requiredFeatures:['local-floor'],
-      optionalFeatures:['bounded-floor','hand-tracking']
-    });
-    await renderer.xr.setSession(xrSession);
-    vrActive=true;
+    xrSession=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor'],optionalFeatures:['bounded-floor']});
+    await renderer.xr.setSession(xrSession);vrActive=true;
     document.getElementById('vr-btn').textContent='[ EXIT VR ]';
     document.getElementById('vr-status').textContent='L-STICK:WALK  R-STICK:TURN  TRIGGER:SELECT';
     document.getElementById('crosshair').style.display='block';
-    // Hide 2D UI in VR
     document.getElementById('topbar').style.display='none';
     document.getElementById('hud').style.display='none';
-    xrSession.addEventListener('end',()=>{
-      xrSession=null;vrActive=false;renderer.xr.enabled=false;
-      document.getElementById('vr-btn').textContent='[ ENTER VR ]';
-      document.getElementById('vr-status').textContent='';
-      document.getElementById('crosshair').style.display='none';
-      document.getElementById('topbar').style.display='flex';
-      document.getElementById('hud').style.display='flex';
-    });
-  }catch(e){
-    renderer.xr.enabled=false;
-    document.getElementById('vr-status').textContent='VR ERROR: '+e.message;
-    console.error('VR error:',e);
-  }
+    xrSession.addEventListener('end',()=>{xrSession=null;vrActive=false;renderer.xr.enabled=false;document.getElementById('vr-btn').textContent='[ ENTER VR ]';document.getElementById('vr-status').textContent='';document.getElementById('crosshair').style.display='none';document.getElementById('topbar').style.display='flex';document.getElementById('hud').style.display='flex';});
+  }catch(e){renderer.xr.enabled=false;document.getElementById('vr-status').textContent='VR ERROR: '+e.message;}
 }
 function readGamepads(){
-  // Save previous trigger state
-  ctrl.left.prevTrig  = ctrl.left.trigger;
-  ctrl.right.prevTrig = ctrl.right.trigger;
-  // Reset axes each frame
-  ctrl.left.ax=0; ctrl.left.ay=0;
-  ctrl.right.ax=0; ctrl.right.ay=0;
-  ctrl.left.trigger=false; ctrl.right.trigger=false;
-
-  const dead = 0.12;
-
-  // ── Priority 1: XR input sources (Quest native, most reliable) ──────────
-  if(xrSession && xrSession.inputSources){
+  ctrl.left.prevTrig=ctrl.left.trigger;ctrl.right.prevTrig=ctrl.right.trigger;
+  ctrl.left.ax=0;ctrl.left.ay=0;ctrl.right.ax=0;ctrl.right.ay=0;ctrl.left.trigger=false;ctrl.right.trigger=false;
+  const dead=0.12;
+  if(xrSession&&xrSession.inputSources){
     for(const src of xrSession.inputSources){
-      const gp = src.gamepad;
-      const h  = src.handedness; // 'left' or 'right'
-      if(!gp || (h !== 'left' && h !== 'right')) continue;
-
-      // Quest Touch controller axis layout:
-      //   axes[0] = thumbstick X  (some firmware)
-      //   axes[1] = thumbstick Y  (some firmware)
-      //   axes[2] = thumbstick X  (standard WebXR)
-      //   axes[3] = thumbstick Y  (standard WebXR)
-      const axX = gp.axes.length >= 4 ? gp.axes[2] : (gp.axes[0] || 0);
-      const axY = gp.axes.length >= 4 ? gp.axes[3] : (gp.axes[1] || 0);
-      ctrl[h].ax      = Math.abs(axX) > dead ? axX : 0;
-      ctrl[h].ay      = Math.abs(axY) > dead ? axY : 0;
-      // buttons[0] = trigger (index finger)
-      ctrl[h].trigger = !!(gp.buttons[0]?.pressed || gp.buttons[0]?.value > 0.5);
+      const gp=src.gamepad,h=src.handedness;if(!gp||(h!=='left'&&h!=='right'))continue;
+      const ax=gp.axes.length>=4?gp.axes[2]:gp.axes[0]||0;const ay=gp.axes.length>=4?gp.axes[3]:gp.axes[1]||0;
+      ctrl[h].ax=Math.abs(ax)>dead?ax:0;ctrl[h].ay=Math.abs(ay)>dead?ay:0;
+      ctrl[h].trigger=!!(gp.buttons[0]?.pressed||gp.buttons[0]?.value>0.5);
     }
-    return; // XR sources found — don't fall through
+    return;
   }
-
-  // ── Priority 2: Standard Gamepad API (desktop / non-XR fallback) ────────
-  const gps = navigator.getGamepads ? navigator.getGamepads() : [];
-  for(let i = 0; i < gps.length; i++){
-    const gp = gps[i];
-    if(!gp || !gp.connected) continue;
-    // Single gamepad: axes 0/1 = left stick, axes 2/3 = right stick
-    ctrl.left.ax      = Math.abs(gp.axes[0]||0) > dead ? gp.axes[0] : 0;
-    ctrl.left.ay      = Math.abs(gp.axes[1]||0) > dead ? gp.axes[1] : 0;
-    ctrl.right.ax     = Math.abs(gp.axes[2]||0) > dead ? gp.axes[2] : 0;
-    ctrl.right.ay     = Math.abs(gp.axes[3]||0) > dead ? gp.axes[3] : 0;
-    ctrl.left.trigger = !!(gp.buttons[6]?.pressed || gp.buttons[4]?.pressed);
-    ctrl.right.trigger= !!(gp.buttons[7]?.pressed || gp.buttons[5]?.pressed);
-    break;
-  }
+  const gps=navigator.getGamepads?navigator.getGamepads():[];
+  for(let i=0;i<gps.length;i++){const gp=gps[i];if(!gp||!gp.connected)continue;ctrl.left.ax=Math.abs(gp.axes[0]||0)>dead?gp.axes[0]:0;ctrl.left.ay=Math.abs(gp.axes[1]||0)>dead?gp.axes[1]:0;ctrl.right.ax=Math.abs(gp.axes[2]||0)>dead?gp.axes[2]:0;ctrl.right.ay=Math.abs(gp.axes[3]||0)>dead?gp.axes[3]:0;ctrl.left.trigger=!!(gp.buttons[6]?.pressed);ctrl.right.trigger=!!(gp.buttons[7]?.pressed);break;}
 }
 function applyGamepad(dt){
-  const walkSpd = 4.5 * dt;
-  const turnSpd = 2.2 * dt; // smooth continuous rotation speed
-
-  // ── LEFT STICK: Walk (forward/back/strafe) ──────────────────────────────
-  if(ctrl.left.ax!==0 || ctrl.left.ay!==0){
-    const ry = cameraRig.rotation.y;
-    // Forward = -ay, Strafe = ax  (relative to current facing)
-    cameraRig.position.x += (-ctrl.left.ay * Math.sin(ry) + ctrl.left.ax * Math.cos(ry)) * walkSpd;
-    cameraRig.position.z += (-ctrl.left.ay * Math.cos(ry) + ctrl.left.ax * Math.sin(ry)) * walkSpd;
-    lastAct = Date.now();
-  }
-
-  // ── RIGHT STICK: Smooth continuous rotation (hold = keep turning) ───────
-  if(Math.abs(ctrl.right.ax) > 0.12){
-    // Proportional: light push = slow turn, full push = fast turn
-    cameraRig.rotation.y -= ctrl.right.ax * turnSpd;
-    lastAct = Date.now();
-  }
-
-  // ── RIGHT STICK Y: Optional tilt (up/down look in non-XR mode) ──────────
-  if(!vrActive && Math.abs(ctrl.right.ay) > 0.12){
-    camPitch = Math.max(-0.5, Math.min(0.45, camPitch + ctrl.right.ay * turnSpd * 0.5));
-    lastAct = Date.now();
-  }
-
-  // ── TRIGGER: Select panel you're looking at ──────────────────────────────
-  const trigNow  = ctrl.left.trigger  || ctrl.right.trigger;
-  const trigPrev = ctrl.left.prevTrig || ctrl.right.prevTrig;
-  if(trigNow && !trigPrev){
-    if(flyState === 'viewing'){
-      closeP();
-    } else if(flyState === 'free'){
-      vrAimAndSelect();
+  if(ctrl.left.ax!==0||ctrl.left.ay!==0){const ry=cameraRig.rotation.y;const spd=4.5*dt;cameraRig.position.x+=(-ctrl.left.ay*Math.sin(ry)+ctrl.left.ax*Math.cos(ry))*spd;cameraRig.position.z+=(-ctrl.left.ay*Math.cos(ry)+ctrl.left.ax*Math.sin(ry))*spd;lastAct=Date.now();}
+  if(Math.abs(ctrl.right.ax)>0.12){cameraRig.rotation.y-=ctrl.right.ax*2.2*dt;lastAct=Date.now();}
+  if(!vrActive&&Math.abs(ctrl.right.ay)>0.12){camPitch=Math.max(-0.5,Math.min(0.45,camPitch+ctrl.right.ay*1.1*dt));}
+  const trigNow=ctrl.left.trigger||ctrl.right.trigger;
+  const trigPrev=ctrl.left.prevTrig||ctrl.right.prevTrig;
+  if(trigNow&&!trigPrev){
+    if(flyState==='viewing'){closeP();}
+    else if(flyState==='free'){
+      // VR ray from head pose
+      const xrCam=renderer.xr.getCamera(camera);
+      xrCam.updateMatrixWorld(true);
+      const origin=new THREE.Vector3();const dir=new THREE.Vector3();
+      origin.setFromMatrixPosition(xrCam.matrixWorld);
+      dir.set(0,0,-1).transformDirection(xrCam.matrixWorld).normalize();
+      raycaster.set(origin,dir);
+      const hits=raycaster.intersectObjects(panelMeshes,false);
+      if(hits.length>0){const id=hits[0].object.userData?.id;if(id&&id!=='hero')openP(id);}
     }
-  }
-}
-
-// VR aim: cast ray from camera world position along camera's -Z axis
-function vrAimAndSelect(){
-  if(vrActive){
-    // In Three.js r128 XR, renderer.xr.getCamera() returns the ArrayCamera
-    // We get the left eye sub-camera for world matrix
-    const xrCam = renderer.xr.getCamera(camera);
-    // xrCam.matrixWorld gives the head pose in world space
-    xrCam.updateMatrixWorld(true);
-    const origin = new THREE.Vector3();
-    const direction = new THREE.Vector3();
-    origin.setFromMatrixPosition(xrCam.matrixWorld);
-    // Forward direction = -Z in camera local space, transformed to world
-    direction.set(0, 0, -1).transformDirection(xrCam.matrixWorld).normalize();
-    raycaster.set(origin, direction);
-  } else {
-    raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
-  }
-  const hits = raycaster.intersectObjects(panelMeshes, false);
-  if(hits.length > 0){
-    const id = hits[0].object.userData?.id;
-    if(id && id !== 'hero') openP(id);
   }
 }
 
 // ── Lion ──────────────────────────────────────────────────────────────────────
-// Procedural lion built from primitives
-const lionGroup = new THREE.Group();
-scene.add(lionGroup);
-
-const fur     = new THREE.MeshStandardMaterial({color:0xc8860a, roughness:0.95, metalness:0});
-const darkFur = new THREE.MeshStandardMaterial({color:0x7a4a05, roughness:1,    metalness:0});
-const mane    = new THREE.MeshStandardMaterial({color:0x3d1f02, roughness:1,    metalness:0, side:THREE.DoubleSide});
-const nose    = new THREE.MeshStandardMaterial({color:0xc06060, roughness:0.8});
-const eye     = new THREE.MeshStandardMaterial({color:0xddaa00, roughness:0.1,  metalness:0.3, emissive:new THREE.Color(0x664400), emissiveIntensity:0.5});
-const pupil   = new THREE.MeshStandardMaterial({color:0x050505, roughness:0.5});
-
-// Body
-const body = new THREE.Mesh(new THREE.SphereGeometry(0.55,14,10), fur);
-body.scale.set(1.4,0.9,1.0); body.position.set(0,0.55,0); body.castShadow=true; lionGroup.add(body);
-
-// Neck
-const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.26,0.38,10), fur);
-neck.position.set(0,0.92,0.32); neck.rotation.x=-0.35; neck.castShadow=true; lionGroup.add(neck);
-
-// Head
-const head = new THREE.Mesh(new THREE.SphereGeometry(0.32,14,12), fur);
-head.scale.set(1.1,1.0,1.05); head.position.set(0,1.18,0.56); head.castShadow=true; lionGroup.add(head);
-
-// Muzzle
-const muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.17,10,8), fur);
-muzzle.scale.set(1,0.7,1); muzzle.position.set(0,1.10,0.82); lionGroup.add(muzzle);
-
-// Nose tip
-const noseMesh = new THREE.Mesh(new THREE.SphereGeometry(0.055,8,6), nose);
-noseMesh.position.set(0,1.14,0.97); lionGroup.add(noseMesh);
-
-// Eyes
+const lionGroup=new THREE.Group();scene.add(lionGroup);
+const lionFurTex=makeTex(256,256,(ctx,w,h)=>{
+  const g=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,w*0.7);
+  g.addColorStop(0,'#d4920e');g.addColorStop(0.5,'#c07a08');g.addColorStop(1,'#8a4e04');
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  for(let i=0;i<600;i++){const v=Math.random();ctx.fillStyle=`rgba(${v>0.5?180:80},${v>0.5?110:50},${v>0.5?10:2},0.04)`;ctx.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*4,1+Math.random()*3);}
+  // Fine fur strokes
+  for(let i=0;i<300;i++){ctx.strokeStyle=`rgba(100,55,5,0.08)`;ctx.lineWidth=0.5;const sx=Math.random()*w,sy=Math.random()*h;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+(Math.random()-0.5)*6,sy+(Math.random()-0.5)*6);ctx.stroke();}
+});
+lionFurTex.repeat.set(1,1);
+const fur=new THREE.MeshStandardMaterial({map:lionFurTex,roughness:0.9,metalness:0});
+const darkFur=new THREE.MeshStandardMaterial({color:0x5a2e03,roughness:1,metalness:0});
+const maneTex=makeTex(128,128,(ctx,w,h)=>{ctx.fillStyle='#2a0f01';ctx.fillRect(0,0,w,h);for(let i=0;i<200;i++){ctx.strokeStyle=`rgba(60,25,3,0.3)`;ctx.lineWidth=1;ctx.beginPath();const sx=Math.random()*w,sy=Math.random()*h;ctx.moveTo(sx,sy);ctx.lineTo(sx+(Math.random()-0.5)*12,sy+Math.random()*12);ctx.stroke();}});
+const maneMat=new THREE.MeshStandardMaterial({map:maneTex,roughness:1,metalness:0,side:THREE.DoubleSide});
+const noseMat=new THREE.MeshStandardMaterial({color:0xd06060,roughness:0.8});
+const eyeMat=new THREE.MeshStandardMaterial({color:0xe8b200,roughness:0.1,metalness:0.2,emissive:new THREE.Color(0x664400),emissiveIntensity:0.6});
+const pupilMat=new THREE.MeshStandardMaterial({color:0x060606,roughness:0.5});
+const body=new THREE.Mesh(new THREE.SphereGeometry(0.55,14,10),fur);body.scale.set(1.4,0.9,1.0);body.position.set(0,0.55,0);body.castShadow=true;lionGroup.add(body);
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.26,0.38,10),fur);neck.position.set(0,0.92,0.32);neck.rotation.x=-0.35;neck.castShadow=true;lionGroup.add(neck);
+const head=new THREE.Mesh(new THREE.SphereGeometry(0.32,14,12),fur);head.scale.set(1.1,1.0,1.05);head.position.set(0,1.18,0.56);head.castShadow=true;lionGroup.add(head);
+const muzzle=new THREE.Mesh(new THREE.SphereGeometry(0.17,10,8),fur);muzzle.scale.set(1,0.7,1);muzzle.position.set(0,1.10,0.82);lionGroup.add(muzzle);
+const noseMesh=new THREE.Mesh(new THREE.SphereGeometry(0.055,8,6),noseMat);noseMesh.position.set(0,1.14,0.97);lionGroup.add(noseMesh);
 [-0.13,0.13].forEach(ex=>{
-  const eyeball = new THREE.Mesh(new THREE.SphereGeometry(0.065,10,8), eye);
-  eyeball.position.set(ex,1.26,0.78); lionGroup.add(eyeball);
-  const p = new THREE.Mesh(new THREE.SphereGeometry(0.035,8,6), pupil);
-  p.position.set(ex,1.26,0.84); lionGroup.add(p);
+  const eb=new THREE.Mesh(new THREE.SphereGeometry(0.065,10,8),eyeMat);eb.position.set(ex,1.26,0.78);lionGroup.add(eb);
+  const p=new THREE.Mesh(new THREE.SphereGeometry(0.035,8,6),pupilMat);p.position.set(ex,1.26,0.84);lionGroup.add(p);
 });
-
-// Ears
 [-0.25,0.25].forEach(ex=>{
-  const ear = new THREE.Mesh(new THREE.ConeGeometry(0.10,0.18,8), fur);
-  ear.position.set(ex,1.48,0.50); ear.rotation.z=ex>0?0.3:-0.3; lionGroup.add(ear);
-  const inner = new THREE.Mesh(new THREE.ConeGeometry(0.06,0.12,8), darkFur);
-  inner.position.set(ex,1.48,0.52); inner.rotation.z=ex>0?0.3:-0.3; lionGroup.add(inner);
+  const ear=new THREE.Mesh(new THREE.ConeGeometry(0.10,0.18,8),fur);ear.position.set(ex,1.48,0.50);ear.rotation.z=ex>0?0.3:-0.3;lionGroup.add(ear);
 });
-
-// Mane (layered spheres around head/neck)
-for(let i=0;i<18;i++){
-  const a=(i/18)*Math.PI*2;
-  const mr=0.40+Math.random()*0.08;
-  const mh=0.18+Math.random()*0.22;
-  const ms=new THREE.Mesh(new THREE.SphereGeometry(mr,8,6), mane);
-  ms.scale.set(0.55,1,0.55);
-  ms.position.set(Math.cos(a)*0.28,1.05+mh*0.5,0.44+Math.sin(a)*0.22);
-  ms.castShadow=true; lionGroup.add(ms);
-}
-
-// Legs (4) — stored for sit/stand animation
+for(let i=0;i<18;i++){const a=(i/18)*Math.PI*2;const ms=new THREE.Mesh(new THREE.SphereGeometry(0.38+Math.random()*0.08,8,6),maneMat);ms.scale.set(0.55,1,0.55);ms.position.set(Math.cos(a)*0.28,1.05+0.1+Math.random()*0.2,0.44+Math.sin(a)*0.22);ms.castShadow=true;lionGroup.add(ms);}
 const legData=[];
-const legPositions=[[-0.28,0, 0.28],[ 0.28,0, 0.28],[-0.28,0,-0.28],[ 0.28,0,-0.28]];
-legPositions.forEach(([lx,ly,lz])=>{
-  const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.09,0.42,8), fur);
-  upper.castShadow=true;
-  const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.065,0.38,8), fur);
-  lower.castShadow=true;
-  const paw   = new THREE.Mesh(new THREE.SphereGeometry(0.1,8,6), fur);
-  paw.scale.set(1.2,0.6,1.4); paw.castShadow=true;
-  // Group leg
-  const legG = new THREE.Group();
-  upper.position.y=0; legG.add(upper);
-  lower.position.y=-0.40; legG.add(lower);
-  paw.position.set(0,-0.65,0.06); legG.add(paw);
-  legG.position.set(lx,ly+0.55,lz);
-  lionGroup.add(legG);
-  legData.push({group:legG, baseY:lz<0?'back':'front', lx, lz});
+[[- 0.28,0,0.28],[0.28,0,0.28],[-0.28,0,-0.28],[0.28,0,-0.28]].forEach(([lx,ly,lz])=>{
+  const legG=new THREE.Group();
+  const upper=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.09,0.42,8),fur);upper.position.y=0;legG.add(upper);
+  const lower=new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.065,0.38,8),fur);lower.position.y=-0.40;legG.add(lower);
+  const paw=new THREE.Mesh(new THREE.SphereGeometry(0.1,8,6),fur);paw.scale.set(1.2,0.6,1.4);paw.position.set(0,-0.65,0.06);legG.add(paw);
+  legG.position.set(lx,0.55,lz);legG.castShadow=true;lionGroup.add(legG);
+  legData.push({group:legG,lz});
 });
-
-// Tail
 const tailSegs=[];
-for(let t=0;t<8;t++){
-  const tr2=(0.06-t*0.005);
-  const ts=new THREE.Mesh(new THREE.SphereGeometry(Math.max(tr2,0.02),6,5), t<6?fur:darkFur);
-  ts.castShadow=true; lionGroup.add(ts);
-  tailSegs.push(ts);
-}
-// Tail tuft
-const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.1,8,7), darkFur);
-tuft.scale.set(0.9,1.3,0.9); lionGroup.add(tuft);
-
-// Lion state machine
-// States: 'sitting', 'standing_up', 'walking', 'sitting_down'
-let lionState   = 'sitting';
-let lionBlend   = 0;   // 0=sit, 1=stand
-let lionWalkT   = 0;
-let lionPathAngle = 0;
-let lionPosX    = -4, lionPosZ = 3; // start position
-let lionFaceYaw = 0;
-const lionWalkRadius = 5;
-const LION_WALK_SPD  = 1.8;
-const LION_TURN_SPD  = 1.5;
-
-// Check if player is moving
-let playerMoving = false;
-let playerMovedTimer = 0;
-
-function applyLionPose(blend, walkT){
-  // blend: 0=sitting, 1=standing/walking
-  // Front legs
+for(let t=0;t<8;t++){const ts=new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.06-t*0.005,0.02),6,5),t<6?fur:darkFur);ts.castShadow=true;lionGroup.add(ts);tailSegs.push(ts);}
+const tuft=new THREE.Mesh(new THREE.SphereGeometry(0.1,8,7),darkFur);tuft.scale.set(0.9,1.3,0.9);lionGroup.add(tuft);
+function applyLionPose(blend,walkT){
   legData.forEach((ld,i)=>{
-    const isFront = ld.lz > 0;
-    const isSitting = blend < 0.5;
-    if(isFront){
-      // Front legs stay mostly upright both sit and stand
-      ld.group.position.y = 0.55 - blend*0.0;
-      ld.group.rotation.x = isSitting ? 0 : Math.sin(walkT + (i%2)*Math.PI)*0.35;
-    } else {
-      // Back legs fold when sitting
-      ld.group.position.y   = 0.55 - blend*0.25;
-      ld.group.rotation.x   = (1-blend)*0.7 + (blend>0.5 ? Math.sin(walkT + (i%2)*Math.PI)*0.35 : 0);
-      ld.group.position.z   = ld.lz + (1-blend)*0.18;
-    }
+    if(ld.lz>0){ld.group.rotation.x=blend>0.5?Math.sin(walkT+(i%2)*Math.PI)*0.35:0;}
+    else{ld.group.position.y=0.55-(1-blend)*0.25;ld.group.rotation.x=(1-blend)*0.7+(blend>0.5?Math.sin(walkT+(i%2)*Math.PI)*0.35:0);ld.group.position.z=ld.lz+(1-blend)*0.18;}
   });
-
-  // Body height — sits lower
-  body.position.y  = 0.55 - (1-blend)*0.22;
-  neck.position.y  = body.position.y + 0.37;
-  head.position.y  = body.position.y + 0.63;
-  muzzle.position.y= body.position.y + 0.55;
-  noseMesh.position.y = body.position.y + 0.59;
-
-  // Head bob when walking
-  if(blend > 0.9){
-    head.position.y  += Math.sin(walkT*2)*0.025;
-    head.position.z   = 0.56 + Math.sin(walkT)*0.02;
-  }
+  body.position.y=0.55-(1-blend)*0.22;neck.position.y=body.position.y+0.37;head.position.y=body.position.y+0.63;muzzle.position.y=body.position.y+0.55;noseMesh.position.y=body.position.y+0.59;
+  if(blend>0.9){head.position.y+=Math.sin(walkT*2)*0.025;head.position.z=0.56+Math.sin(walkT)*0.02;}
 }
-
 function animateTail(t){
-  const baseX=-0.0, baseY=body.position.y-0.05, baseZ=-0.52;
-  tailSegs.forEach((ts,i)=>{
-    const frac=(i+1)/tailSegs.length;
-    const curve=Math.sin(t*2+frac*Math.PI)*0.35*frac;
-    ts.position.set(baseX+curve*0.3, baseY-frac*0.2+Math.cos(t+frac)*0.1*frac, baseZ-frac*0.45);
+  const bY=body.position.y-0.05;
+  tailSegs.forEach((ts,i)=>{const f=(i+1)/tailSegs.length;ts.position.set(Math.sin(t*2+f*Math.PI)*0.35*f*0.3,bY-f*0.2+Math.cos(t+f)*0.1*f,-0.52-f*0.45);});
+  tuft.position.set(tailSegs[7].position.x+Math.sin(t*2+1)*0.05,tailSegs[7].position.y-0.1,tailSegs[7].position.z-0.08);
+}
+let lionState='sitting',lionBlend=0,lionWalkT=0,lionPathAngle=0;
+let lionPosX=-4,lionPosZ=3,lionFaceYaw=0,playerMovedTimer=0,playerMoving=false;
+const LION_WALK_SPD=1.8,LION_TURN_SPD=1.5,lionWalkRadius=5;
+
+// ── Fly-in system ─────────────────────────────────────────────────────────────
+let flyState='free',flyT=0;const FLY_DUR=0.7;
+let homePos=new THREE.Vector3(0,0,6),homeYaw=0,homePitch=0.05;
+let targetPanelCfg=null;
+function easeInOut(t){return t<0.5?2*t*t:-1+(4-2*t)*t;}
+function getPanelViewPos(pd){const ry=pd.rot[1];return{x:pd.pos[0]+Math.sin(ry)*1.8,z:pd.pos[2]+Math.cos(ry)*1.8,yaw:ry+Math.PI};}
+function highlightPanel(id){
+  PANEL_CFG.forEach(pd=>{
+    scene.children.forEach(c=>{
+      if(c.userData&&c.userData.id===pd.id){c.children.forEach(ch=>{if(ch.material&&ch.material.emissiveIntensity!==undefined)ch.material.emissiveIntensity=pd.id===id?0.4:0.1;});}
+    });
   });
-  tuft.position.set(
-    tailSegs[7].position.x+Math.sin(t*2+1)*0.05,
-    tailSegs[7].position.y-0.1,
-    tailSegs[7].position.z-0.08
-  );
+}
+function openP(id){
+  if(flyState!=='free')return;
+  targetPanelCfg=PANEL_CFG.find(p=>p.id===id);if(!targetPanelCfg)return;
+  homePos.set(cameraRig.position.x,cameraRig.position.y,cameraRig.position.z);
+  homeYaw=vrActive?cameraRig.rotation.y:camYaw;homePitch=camPitch;
+  flyState='flying_in';flyT=0;
+  document.getElementById('back-btn').style.display='block';
+  highlightPanel(id);lastAct=Date.now();
+}
+function closeP(){
+  if(flyState!=='viewing')return;
+  flyState='flying_out';flyT=0;
+  document.getElementById('back-btn').style.display='none';
+  highlightPanel(null);
+}
+function updateFlyCamera(dt){
+  if(flyState==='free')return;
+  flyT=Math.min(1,flyT+dt/FLY_DUR);const e=easeInOut(flyT);
+  const target=getPanelViewPos(targetPanelCfg);
+  if(flyState==='flying_in'){
+    cameraRig.position.x=homePos.x+(target.x-homePos.x)*e;
+    cameraRig.position.z=homePos.z+(target.z-homePos.z)*e;
+    let dy=target.yaw-homeYaw;while(dy>Math.PI)dy-=Math.PI*2;while(dy<-Math.PI)dy+=Math.PI*2;
+    const ny=homeYaw+dy*e;if(vrActive)cameraRig.rotation.y=ny;else camYaw=ny;
+    if(!vrActive)camPitch=homePitch*(1-e);
+    if(flyT>=1)flyState='viewing';
+  }
+  if(flyState==='flying_out'){
+    const vp=getPanelViewPos(targetPanelCfg);
+    cameraRig.position.x=vp.x+(homePos.x-vp.x)*e;cameraRig.position.z=vp.z+(homePos.z-vp.z)*e;
+    let dy=homeYaw-vp.yaw;while(dy>Math.PI)dy-=Math.PI*2;while(dy<-Math.PI)dy+=Math.PI*2;
+    const ny=vp.yaw+dy*e;if(vrActive)cameraRig.rotation.y=ny;else camYaw=ny;
+    if(!vrActive)camPitch=homePitch*e;
+    if(flyT>=1){flyState='free';targetPanelCfg=null;}
+  }
 }
 
 // ── Animate ───────────────────────────────────────────────────────────────────
-let tick=0;
-const clock=new THREE.Clock();
+let tick=0;const clock=new THREE.Clock();
 function animate(){
-  const dt=Math.min(clock.getDelta(),0.05); tick+=dt;
-  readGamepads();
-  if(flyState==='free') applyGamepad(dt);
-  updateFlyCamera(dt);
+  const dt=Math.min(clock.getDelta(),0.05);tick+=dt;
+  readGamepads();if(flyState==='free')applyGamepad(dt);updateFlyCamera(dt);
   if(!vrActive){
     if(Date.now()-lastAct>5000&&flyState==='free')camYaw+=0.001;
-    camera.rotation.order='YXZ'; camera.rotation.y=camYaw; camera.rotation.x=camPitch;
-    camera.position.set(0,1.6,0);
+    camera.rotation.order='YXZ';camera.rotation.y=camYaw;camera.rotation.x=camPitch;camera.position.set(0,1.6,0);
   }
-  // ── Lion AI ────────────────────────────────────────────────────────────────
-  const rigMoving=(ctrl.left.ax!==0||ctrl.left.ay!==0||Math.abs(ctrl.right.ax)>0.6);
-  if(rigMoving||Date.now()-lastAct<300) playerMovedTimer=0.8;
-  playerMovedTimer=Math.max(0,playerMovedTimer-dt);
-  playerMoving=playerMovedTimer>0;
-  if(lionState==='sitting'&&playerMoving) lionState='standing_up';
-  if(lionState==='standing_up'){
-    lionBlend=Math.min(1,lionBlend+dt*1.2);
-    if(lionBlend>=1){lionState='walking';lionBlend=1;}
-  }
-  if(lionState==='walking'&&!playerMoving) lionState='sitting_down';
-  if(lionState==='sitting_down'){
-    lionBlend=Math.max(0,lionBlend-dt*1.0);
-    if(lionBlend<=0){lionState='sitting';lionBlend=0;}
-  }
+  // Lion AI
+  const rigMoving=ctrl.left.ax!==0||ctrl.left.ay!==0||Math.abs(ctrl.right.ax)>0.12;
+  if(rigMoving||Date.now()-lastAct<300)playerMovedTimer=0.8;
+  playerMovedTimer=Math.max(0,playerMovedTimer-dt);playerMoving=playerMovedTimer>0;
+  if(lionState==='sitting'&&playerMoving)lionState='standing_up';
+  if(lionState==='standing_up'){lionBlend=Math.min(1,lionBlend+dt*1.2);if(lionBlend>=1){lionState='walking';lionBlend=1;}}
+  if(lionState==='walking'&&!playerMoving)lionState='sitting_down';
+  if(lionState==='sitting_down'){lionBlend=Math.max(0,lionBlend-dt*1.0);if(lionBlend<=0){lionState='sitting';lionBlend=0;}}
   if(lionState==='walking'){
-    lionWalkT+=dt*2.5;
-    lionPathAngle+=dt*0.4;
-    const tx=Math.cos(lionPathAngle)*lionWalkRadius;
-    const tz=Math.sin(lionPathAngle)*lionWalkRadius;
-    const dx=tx-lionPosX,dz=tz-lionPosZ;
-    const dist=Math.sqrt(dx*dx+dz*dz);
-    if(dist>0.05){
-      lionPosX+=dx/dist*LION_WALK_SPD*dt;
-      lionPosZ+=dz/dist*LION_WALK_SPD*dt;
-      let diff=Math.atan2(dx,dz)-lionFaceYaw;
-      while(diff>Math.PI)diff-=Math.PI*2;
-      while(diff<-Math.PI)diff+=Math.PI*2;
-      lionFaceYaw+=diff*Math.min(1,LION_TURN_SPD*dt);
-    }
-  } else {lionWalkT*=0.95;}
-  lionGroup.position.set(lionPosX,0,lionPosZ);
-  lionGroup.rotation.y=lionFaceYaw;
-  applyLionPose(lionBlend,lionWalkT);
-  animateTail(tick);
-    // Fireflies orbit
-  fireflies.forEach(f=>{
-    f.a+=f.speed*dt*0.4;
-    f.light.position.x=Math.cos(f.a)*f.r;
-    f.light.position.z=Math.sin(f.a)*f.r;
-    f.light.position.y=f.baseY+Math.sin(tick*f.speed+f.phase)*0.6;
-    f.light.intensity=0.5+Math.abs(Math.sin(tick*1.5+f.phase))*1.2;
-  });
-  // Firefly particles drift
+    lionWalkT+=dt*2.5;lionPathAngle+=dt*0.4;
+    const tx=Math.cos(lionPathAngle)*lionWalkRadius,tz=Math.sin(lionPathAngle)*lionWalkRadius;
+    const dx=tx-lionPosX,dz=tz-lionPosZ,dist=Math.sqrt(dx*dx+dz*dz);
+    if(dist>0.05){lionPosX+=dx/dist*LION_WALK_SPD*dt;lionPosZ+=dz/dist*LION_WALK_SPD*dt;let diff=Math.atan2(dx,dz)-lionFaceYaw;while(diff>Math.PI)diff-=Math.PI*2;while(diff<-Math.PI)diff+=Math.PI*2;lionFaceYaw+=diff*Math.min(1,LION_TURN_SPD*dt);}
+  }else{lionWalkT*=0.95;}
+  lionGroup.position.set(lionPosX,0,lionPosZ);lionGroup.rotation.y=lionFaceYaw;
+  applyLionPose(lionBlend,lionWalkT);animateTail(tick);
+  // Fireflies
+  fireflies.forEach(f=>{f.a+=f.speed*dt*0.4;f.light.position.x=Math.cos(f.a)*f.r;f.light.position.z=Math.sin(f.a)*f.r;f.light.position.y=f.baseY+Math.sin(tick*f.speed+f.phase)*0.6;f.light.intensity=0.4+Math.abs(Math.sin(tick*1.8+f.phase))*1.4;});
+  // Firefly particles
   const fp=fpGeo.attributes.position.array;
-  for(let i=0;i<fpCount;i++){
-    fp[i*3]+=Math.sin(tick*0.4+i*0.3)*0.003;
-    fp[i*3+1]+=Math.cos(tick*0.3+i*0.2)*0.002;
-    fp[i*3+2]+=Math.sin(tick*0.5+i*0.4)*0.003;
-    if(fp[i*3+1]>5)fp[i*3+1]=0.3;
-  }
+  for(let i=0;i<fpCount;i++){fp[i*3]+=Math.sin(tick*0.4+i*0.3)*0.003;fp[i*3+1]+=Math.cos(tick*0.3+i*0.2)*0.002;fp[i*3+2]+=Math.sin(tick*0.5+i*0.4)*0.003;if(fp[i*3+1]>5)fp[i*3+1]=0.3;}
   fpGeo.attributes.position.needsUpdate=true;
-  // Mist drift
-  const mp=mistGeo.attributes.position.array;
-  for(let i=0;i<mistCount;i++){
-    mp[i*3]+=Math.sin(tick*0.1+i)*0.001;
-    mp[i*3+2]+=Math.cos(tick*0.12+i)*0.001;
-  }
-  mistGeo.attributes.position.needsUpdate=true;
   // Panel float
-  scene.children.forEach(c=>{
-    if(c.userData&&c.userData.baseY!==undefined){
-      const i=scene.children.indexOf(c);
-      c.position.y=c.userData.baseY+Math.sin(tick*0.5+i*1.1)*0.06;
-    }
-  });
-  // Sun shimmer
-  sun.intensity=1.1+Math.sin(tick*0.3)*0.1;
+  scene.children.forEach((c,ci)=>{if(c.userData&&c.userData.baseY!==undefined)c.position.y=c.userData.baseY+Math.sin(tick*0.5+ci*0.9)*0.055;});
+  sun.intensity=1.3+Math.sin(tick*0.25)*0.12;
   renderer.render(scene,camera);
 }
 renderer.setAnimationLoop(animate);
 initXR();
 
-// ── Panel fly-in system ───────────────────────────────────────────────────────
-panelMeshes.forEach((m,i)=>{m.userData={id:PANEL_CFG[i].id};});
-
-// Camera fly state
-let flyState    = 'free';   // 'free' | 'flying_in' | 'viewing' | 'flying_out'
-let flyT        = 0;        // 0→1 tween progress
-const FLY_DUR   = 0.7;      // seconds to fly in/out
-
-// Saved "home" position to return to
-let homePos     = new THREE.Vector3(0,0,6);
-let homeYaw     = 0;
-let homePitch   = 0.06;
-
-// Target panel data
-let targetPanelCfg = null;
-
-// Compute camera position standing in front of a panel
-function getPanelViewPos(pd){
-  // Stand 1.8 units in front of the panel face
-  const dist = 1.8;
-  // Panel faces along -Z in local space; rotate by panel's Y rotation
-  const ry   = pd.rot[1];
-  return {
-    x: pd.pos[0] + Math.sin(ry) * dist,
-    y: 0, // rig Y (camera is at 1.6 inside rig)
-    z: pd.pos[2] + Math.cos(ry) * dist,
-    yaw: ry + Math.PI  // face the panel (opposite direction)
-  };
-}
-
-// Easing
-function easeInOut(t){ return t<0.5 ? 2*t*t : -1+(4-2*t)*t; }
-
-// Scale panels: normal=1, focused=1 (we fly camera, not scale panel)
-// But glow up the focused panel
-function highlightPanel(id){
-  PANEL_CFG.forEach((pd,i)=>{
-    const grp = scene.children.find(c=>c.userData&&c.userData.id===pd.id);
-    if(!grp) return;
-    const isFocused = pd.id === id;
-    // Boost emissive on focused panel's meshes
-    grp.children.forEach(child=>{
-      if(child.material){
-        child.material.emissiveIntensity = isFocused ? 0.45 : 0.12;
-      }
-    });
-  });
-}
-
-function openP(id){
-  if(flyState !== 'free') return;
-  targetPanelCfg = PANEL_CFG.find(p=>p.id===id);
-  if(!targetPanelCfg) return;
-
-  // Save home
-  homePos.set(cameraRig.position.x, cameraRig.position.y, cameraRig.position.z);
-  homeYaw   = vrActive ? cameraRig.rotation.y : camYaw;  // rig yaw saved
-  homePitch = camPitch;
-
-  flyState = 'flying_in';
-  flyT     = 0;
-  document.getElementById('back-btn').style.display = 'block';
-  document.getElementById('panel-hint').style.display = 'none';
-  highlightPanel(id);
-  lastAct = Date.now();
-}
-
-function closeP(){
-  if(flyState !== 'viewing') return;
-  flyState = 'flying_out';
-  flyT     = 0;
-  document.getElementById('back-btn').style.display = 'none';
-  highlightPanel(null);
-}
-
-// Call this in animate() each frame
-function updateFlyCamera(dt){
-  if(flyState === 'free') return;
-
-  flyT = Math.min(1, flyT + dt / FLY_DUR);
-  const e = easeInOut(flyT);
-
-  const target = getPanelViewPos(targetPanelCfg);
-
-  if(flyState === 'flying_in'){
-    // Move rig toward panel
-    cameraRig.position.x = homePos.x + (target.x - homePos.x) * e;
-    cameraRig.position.z = homePos.z + (target.z - homePos.z) * e;
-    if(!vrActive){
-      // Desktop: also rotate camera to face panel
-      let dyaw = target.yaw - homeYaw;
-      while(dyaw >  Math.PI) dyaw -= Math.PI*2;
-      while(dyaw < -Math.PI) dyaw += Math.PI*2;
-      camYaw   = homeYaw + dyaw * e;
-      camPitch = homePitch * (1 - e); // level out
-    } else {
-      // VR: rotate the RIG so panel is roughly in front
-      // (head tracking still lets user look anywhere)
-      let dyaw = target.yaw - homeYaw;
-      while(dyaw >  Math.PI) dyaw -= Math.PI*2;
-      while(dyaw < -Math.PI) dyaw += Math.PI*2;
-      cameraRig.rotation.y = homeYaw + dyaw * e;
-    }
-    if(flyT >= 1) flyState = 'viewing';
-  }
-
-  if(flyState === 'flying_out'){
-    const viewPos = getPanelViewPos(targetPanelCfg);
-    cameraRig.position.x = viewPos.x + (homePos.x - viewPos.x) * e;
-    cameraRig.position.z = viewPos.z + (homePos.z - viewPos.z) * e;
-    if(!vrActive){
-      let dyaw = homeYaw - viewPos.yaw;
-      while(dyaw >  Math.PI) dyaw -= Math.PI*2;
-      while(dyaw < -Math.PI) dyaw += Math.PI*2;
-      camYaw   = viewPos.yaw + dyaw * e;
-      camPitch = homePitch * e;
-    } else {
-      let dyaw = homeYaw - viewPos.yaw;
-      while(dyaw >  Math.PI) dyaw -= Math.PI*2;
-      while(dyaw < -Math.PI) dyaw += Math.PI*2;
-      cameraRig.rotation.y = viewPos.yaw + dyaw * e;
-    }
-    if(flyT >= 1){ flyState = 'free'; targetPanelCfg = null; }
-  }
-}
-
-// Keyboard ESC to go back
-window.addEventListener('keydown', e=>{ if(e.key==='Escape') closeP(); });
-
-// Show hint after idle
-setTimeout(()=>{ if(flyState==='free') document.getElementById('panel-hint').style.display='block'; }, 3000);
+// ── Overlay data (for HUD buttons) ────────────────────────────────────────────
+const PD={
+  skills:{title:'SKILLS',html:`<div>${SKS.map(([n,p])=>`<div class="skill-row"><div class="sk-name">${n}</div><div class="sk-track"><div class="sk-fill" style="width:${p*100}%"></div></div><div class="sk-pct">${Math.round(p*100)}%</div></div>`).join('')}</div>`},
+  exp:{title:'EXPERIENCE',html:`<div class="exp-card"><h3>Corporate Trainer — CAD/CAM</h3><div class="exp-org">Institute of Industrial Design, Pondicherry · 7 Years</div><ul><li>SolidWorks, CATIA V5, AutoCAD, Creo, Fusion 360, Inventor</li><li>AWS Cloud, IoT, Android Studio training sessions</li><li>BIW design, Alias Surface, Clay Modelling, Rev. Engineering</li></ul></div><div class="exp-card"><h3>Junior Engineer — AutoCAD Structural</h3><div class="exp-org">ASE Structure Design, Chennai · Feb 2021 – Jul 2022</div><ul><li>Telecom tower site drawings using AutoCAD</li><li>Structural modification for tech upgrades</li><li>Radiation zone analysis for telecom sites</li></ul></div>`},
+  certs:{title:'CERTIFICATIONS',html:`<div>${CERTS.map(([n,i])=>`<div class="cert-row"><div class="cert-name">${n}</div><div class="cert-org">${i}</div></div>`).join('')}</div>`},
+  edu:{title:'EDUCATION & CONTACT',html:`<div>${EDUS.map(([t,s,g])=>`<div class="edu-row"><div><div class="edu-title">${t}</div><div class="edu-sub">${s}</div></div><div class="edu-grade">${g}</div></div>`).join('')}</div><div class="section-label">Contact</div><div class="contact-item"><span class="c-icon">@</span>senthilnathan148@gmail.com</div><div class="contact-item"><span class="c-icon">☏</span>+91 8220455877</div><div class="contact-item"><span class="c-icon">in</span>linkedin.com/in/Senthil-nathan</div><div class="contact-item"><span class="c-icon">⌖</span>Pondicherry, Tamil Nadu</div><div class="section-label" style="margin-top:20px">Training Modules</div><div>${['SolidWorks','CATIA V5','AutoCAD','Creo','Fusion 360','Inventor'].map(t=>`<span class="tag tag-cad">${t}</span>`).join('')}${['BIW Design','Rev. Eng.','Clay Modelling','Alias Surface'].map(t=>`<span class="tag tag-design">${t}</span>`).join('')}${['AWS Cloud','IoT','Android Studio','Photoshop','Excel'].map(t=>`<span class="tag tag-tech">${t}</span>`).join('')}</div>`}
+};
 </script>
 </body>
 </html>
