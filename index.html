@@ -222,30 +222,48 @@ function makeTree(x, z, scale=1, variant=0){
   scene.add(group);
 }
 
-// Dense forest ring around player
-// Inner ring (close trees, small)
-for(let i=0;i<24;i++){
-  const a=(i/24)*Math.PI*2+Math.random()*0.3;
-  const r=8+Math.random()*4;
-  makeTree(Math.cos(a)*r, Math.sin(a)*r, 0.7+Math.random()*0.5, Math.floor(Math.random()*5));
+// Panel clear zones — no trees within this radius of any panel
+const PANEL_ZONES=[
+  {x:0,   z:-6,   r:5.0},   // hero
+  {x:-6.5,z:0,    r:4.5},   // skills
+  {x:6.5, z:0,    r:4.5},   // exp
+  {x:-5,  z:6.5,  r:4.5},   // certs
+  {x:5,   z:6.5,  r:4.5},   // edu
+  {x:0,   z:0,    r:4.0},   // center (player start)
+];
+function tooCloseToPanel(tx, tz){
+  return PANEL_ZONES.some(p=>{
+    const dx=tx-p.x, dz=tz-p.z;
+    return Math.sqrt(dx*dx+dz*dz) < p.r;
+  });
+}
+function safeMakeTree(tx, tz, scale, variant){
+  if(!tooCloseToPanel(tx, tz)) makeTree(tx, tz, scale, variant);
+}
+
+// Dense forest ring — inner starts at r=10 to clear panel area
+for(let i=0;i<28;i++){
+  const a=(i/28)*Math.PI*2+Math.random()*0.25;
+  const r=10+Math.random()*3;
+  safeMakeTree(Math.cos(a)*r, Math.sin(a)*r, 0.7+Math.random()*0.5, Math.floor(Math.random()*5));
 }
 // Middle ring
-for(let i=0;i<36;i++){
-  const a=(i/36)*Math.PI*2+Math.random()*0.4;
-  const r=14+Math.random()*5;
-  makeTree(Math.cos(a)*r, Math.sin(a)*r, 0.9+Math.random()*0.7, Math.floor(Math.random()*5));
+for(let i=0;i<40;i++){
+  const a=(i/40)*Math.PI*2+Math.random()*0.35;
+  const r=15+Math.random()*5;
+  safeMakeTree(Math.cos(a)*r, Math.sin(a)*r, 0.9+Math.random()*0.7, Math.floor(Math.random()*5));
 }
 // Outer ring (tall, dense)
-for(let i=0;i<50;i++){
-  const a=(i/50)*Math.PI*2+Math.random()*0.5;
-  const r=22+Math.random()*6;
-  makeTree(Math.cos(a)*r, Math.sin(a)*r, 1.1+Math.random()*0.9, Math.floor(Math.random()*5));
+for(let i=0;i<55;i++){
+  const a=(i/55)*Math.PI*2+Math.random()*0.45;
+  const r=22+Math.random()*7;
+  safeMakeTree(Math.cos(a)*r, Math.sin(a)*r, 1.1+Math.random()*0.9, Math.floor(Math.random()*5));
 }
-// Scattered random fill
-for(let i=0;i<40;i++){
+// Scattered fill — only beyond r=10
+for(let i=0;i<50;i++){
   const a=Math.random()*Math.PI*2;
-  const r=9+Math.random()*20;
-  makeTree(Math.cos(a)*r, Math.sin(a)*r, 0.6+Math.random()*1.1, Math.floor(Math.random()*5));
+  const r=10+Math.random()*18;
+  safeMakeTree(Math.cos(a)*r, Math.sin(a)*r, 0.6+Math.random()*1.1, Math.floor(Math.random()*5));
 }
 
 // ── Firefly particles ────────────────────────────────────────────────────────
@@ -515,11 +533,12 @@ window.addEventListener('touchmove',e=>{
 const raycaster=new THREE.Raycaster();
 const mouse=new THREE.Vector2();
 cvEl.addEventListener('click',e=>{
-  if(document.getElementById('overlay').classList.contains('open'))return;
+  if(flyState==='viewing'){closeP();return;}
+  if(flyState!=='free')return;
   mouse.x=(e.clientX/window.innerWidth)*2-1; mouse.y=-(e.clientY/window.innerHeight)*2+1;
   raycaster.setFromCamera(mouse,camera);
-  const hits=raycaster.intersectObjects(panelMeshes);
-  if(hits.length>0){const id=hits[0].object.userData?.id||hits[0].object.parent?.userData?.id;if(id&&id!=='hero')openP(id);}
+  const hits=raycaster.intersectObjects(panelMeshes,false);
+  if(hits.length>0){const id=hits[0].object.userData?.id;if(id&&id!=='hero')openP(id);}
 });
 
 
@@ -529,30 +548,55 @@ const ctrl={left:{ax:0,ay:0,trigger:false,prevTrig:false},right:{ax:0,ay:0,trigg
 let snapCooldown=0;
 
 async function initXR(){
-  const st=document.getElementById('vr-status'); const vb=document.getElementById('vr-btn');
+  const st=document.getElementById('vr-status');
+  const vb=document.getElementById('vr-btn');
   st.style.display='block';
-  if(!navigator.xr){st.textContent='Open in Meta Quest Browser for VR';return;}
-  const ok=await navigator.xr.isSessionSupported('immersive-vr').catch(()=>false);
-  if(ok){vb.style.display='block';st.textContent='◉ VR HEADSET DETECTED';}
-  else st.textContent='Open in Meta Quest Browser for VR';
+  if(!navigator.xr){
+    st.textContent='Open in Meta Quest Browser for VR';
+    return;
+  }
+  try{
+    const ok=await navigator.xr.isSessionSupported('immersive-vr');
+    if(ok){
+      vb.style.display='block';
+      st.textContent='◉ VR READY — CLICK ENTER VR';
+    } else {
+      st.textContent='VR not supported on this device';
+    }
+  }catch(e){
+    st.textContent='WebXR check failed: '+e.message;
+  }
 }
 async function enterVR(){
   if(vrActive){xrSession&&xrSession.end();return;}
   try{
+    // Enable XR on renderer BEFORE requesting session
     renderer.xr.enabled=true;
-    xrSession=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor'],optionalFeatures:['bounded-floor']});
-    renderer.xr.setSession(xrSession); renderer.xr.setReferenceSpaceType('local-floor');
+    xrSession=await navigator.xr.requestSession('immersive-vr',{
+      requiredFeatures:['local-floor'],
+      optionalFeatures:['bounded-floor','hand-tracking']
+    });
+    await renderer.xr.setSession(xrSession);
     vrActive=true;
     document.getElementById('vr-btn').textContent='[ EXIT VR ]';
-    document.getElementById('vr-status').textContent='L-STICK: WALK  ·  R-STICK: TURN  ·  TRIGGER: SELECT';
+    document.getElementById('vr-status').textContent='L-STICK:WALK  R-STICK:TURN  TRIGGER:SELECT';
     document.getElementById('crosshair').style.display='block';
+    // Hide 2D UI in VR
+    document.getElementById('topbar').style.display='none';
+    document.getElementById('hud').style.display='none';
     xrSession.addEventListener('end',()=>{
       xrSession=null;vrActive=false;renderer.xr.enabled=false;
       document.getElementById('vr-btn').textContent='[ ENTER VR ]';
-      document.getElementById('vr-status').textContent='VR SESSION ENDED';
+      document.getElementById('vr-status').textContent='';
       document.getElementById('crosshair').style.display='none';
+      document.getElementById('topbar').style.display='flex';
+      document.getElementById('hud').style.display='flex';
     });
-  }catch(e){renderer.xr.enabled=false;document.getElementById('vr-status').textContent='VR ERROR: '+e.message;}
+  }catch(e){
+    renderer.xr.enabled=false;
+    document.getElementById('vr-status').textContent='VR ERROR: '+e.message;
+    console.error('VR error:',e);
+  }
 }
 function readGamepads(){
   // Save previous trigger state
@@ -632,14 +676,35 @@ function applyGamepad(dt){
   const trigNow  = ctrl.left.trigger  || ctrl.right.trigger;
   const trigPrev = ctrl.left.prevTrig || ctrl.right.prevTrig;
   if(trigNow && !trigPrev){
-    const cam = vrActive ? renderer.xr.getCamera(camera) : camera;
-    raycaster.setFromCamera(new THREE.Vector2(0, 0), cam);
-    const hits = raycaster.intersectObjects(panelMeshes);
-    if(hits.length > 0){
-      const id = hits[0].object.userData?.id || hits[0].object.parent?.userData?.id;
-      if(id && id !== 'hero') openP(id);
-      else if(flyState==='viewing') closeP();
+    if(flyState === 'viewing'){
+      closeP();
+    } else if(flyState === 'free'){
+      vrAimAndSelect();
     }
+  }
+}
+
+// VR aim: cast ray from camera world position along camera's -Z axis
+function vrAimAndSelect(){
+  if(vrActive){
+    // In Three.js r128 XR, renderer.xr.getCamera() returns the ArrayCamera
+    // We get the left eye sub-camera for world matrix
+    const xrCam = renderer.xr.getCamera(camera);
+    // xrCam.matrixWorld gives the head pose in world space
+    xrCam.updateMatrixWorld(true);
+    const origin = new THREE.Vector3();
+    const direction = new THREE.Vector3();
+    origin.setFromMatrixPosition(xrCam.matrixWorld);
+    // Forward direction = -Z in camera local space, transformed to world
+    direction.set(0, 0, -1).transformDirection(xrCam.matrixWorld).normalize();
+    raycaster.set(origin, direction);
+  } else {
+    raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+  }
+  const hits = raycaster.intersectObjects(panelMeshes, false);
+  if(hits.length > 0){
+    const id = hits[0].object.userData?.id;
+    if(id && id !== 'hero') openP(id);
   }
 }
 
@@ -938,7 +1003,7 @@ function openP(id){
 
   // Save home
   homePos.set(cameraRig.position.x, cameraRig.position.y, cameraRig.position.z);
-  homeYaw   = vrActive ? cameraRig.rotation.y : camYaw;
+  homeYaw   = vrActive ? cameraRig.rotation.y : camYaw;  // rig yaw saved
   homePitch = camPitch;
 
   flyState = 'flying_in';
@@ -967,33 +1032,43 @@ function updateFlyCamera(dt){
   const target = getPanelViewPos(targetPanelCfg);
 
   if(flyState === 'flying_in'){
-    // Lerp rig position toward panel view pos
+    // Move rig toward panel
     cameraRig.position.x = homePos.x + (target.x - homePos.x) * e;
     cameraRig.position.z = homePos.z + (target.z - homePos.z) * e;
-    // Lerp yaw toward panel
-    let dyaw = target.yaw - homeYaw;
-    while(dyaw >  Math.PI) dyaw -= Math.PI*2;
-    while(dyaw < -Math.PI) dyaw += Math.PI*2;
-    const newYaw = homeYaw + dyaw * e;
-    if(vrActive) cameraRig.rotation.y = newYaw;
-    else         camYaw = newYaw;
-    // Level pitch
-    camPitch = homePitch + (0 - homePitch) * e;
+    if(!vrActive){
+      // Desktop: also rotate camera to face panel
+      let dyaw = target.yaw - homeYaw;
+      while(dyaw >  Math.PI) dyaw -= Math.PI*2;
+      while(dyaw < -Math.PI) dyaw += Math.PI*2;
+      camYaw   = homeYaw + dyaw * e;
+      camPitch = homePitch * (1 - e); // level out
+    } else {
+      // VR: rotate the RIG so panel is roughly in front
+      // (head tracking still lets user look anywhere)
+      let dyaw = target.yaw - homeYaw;
+      while(dyaw >  Math.PI) dyaw -= Math.PI*2;
+      while(dyaw < -Math.PI) dyaw += Math.PI*2;
+      cameraRig.rotation.y = homeYaw + dyaw * e;
+    }
     if(flyT >= 1) flyState = 'viewing';
   }
 
   if(flyState === 'flying_out'){
-    // Lerp back home
-    const target2 = getPanelViewPos(targetPanelCfg);
-    cameraRig.position.x = target2.x + (homePos.x - target2.x) * e;
-    cameraRig.position.z = target2.z + (homePos.z - target2.z) * e;
-    let dyaw = homeYaw - target2.yaw;
-    while(dyaw >  Math.PI) dyaw -= Math.PI*2;
-    while(dyaw < -Math.PI) dyaw += Math.PI*2;
-    const newYaw = target2.yaw + dyaw * e;
-    if(vrActive) cameraRig.rotation.y = newYaw;
-    else         camYaw = newYaw;
-    camPitch = 0 + (homePitch - 0) * e;
+    const viewPos = getPanelViewPos(targetPanelCfg);
+    cameraRig.position.x = viewPos.x + (homePos.x - viewPos.x) * e;
+    cameraRig.position.z = viewPos.z + (homePos.z - viewPos.z) * e;
+    if(!vrActive){
+      let dyaw = homeYaw - viewPos.yaw;
+      while(dyaw >  Math.PI) dyaw -= Math.PI*2;
+      while(dyaw < -Math.PI) dyaw += Math.PI*2;
+      camYaw   = viewPos.yaw + dyaw * e;
+      camPitch = homePitch * e;
+    } else {
+      let dyaw = homeYaw - viewPos.yaw;
+      while(dyaw >  Math.PI) dyaw -= Math.PI*2;
+      while(dyaw < -Math.PI) dyaw += Math.PI*2;
+      cameraRig.rotation.y = viewPos.yaw + dyaw * e;
+    }
     if(flyT >= 1){ flyState = 'free'; targetPanelCfg = null; }
   }
 }
