@@ -619,66 +619,6 @@ function applyGamepad(dt){
   }
 }
 
-// ── Lion ──────────────────────────────────────────────────────────────────────
-const lionGroup=new THREE.Group();scene.add(lionGroup);
-const lionFurTex=makeTex(256,256,(ctx,w,h)=>{
-  const g=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,w*0.7);
-  g.addColorStop(0,'#d4920e');g.addColorStop(0.5,'#c07a08');g.addColorStop(1,'#8a4e04');
-  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-  for(let i=0;i<600;i++){const v=Math.random();ctx.fillStyle=`rgba(${v>0.5?180:80},${v>0.5?110:50},${v>0.5?10:2},0.04)`;ctx.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*4,1+Math.random()*3);}
-  // Fine fur strokes
-  for(let i=0;i<300;i++){ctx.strokeStyle=`rgba(100,55,5,0.08)`;ctx.lineWidth=0.5;const sx=Math.random()*w,sy=Math.random()*h;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+(Math.random()-0.5)*6,sy+(Math.random()-0.5)*6);ctx.stroke();}
-});
-lionFurTex.repeat.set(1,1);
-const fur=new THREE.MeshStandardMaterial({map:lionFurTex,roughness:0.9,metalness:0});
-const darkFur=new THREE.MeshStandardMaterial({color:0x5a2e03,roughness:1,metalness:0});
-const maneTex=makeTex(128,128,(ctx,w,h)=>{ctx.fillStyle='#2a0f01';ctx.fillRect(0,0,w,h);for(let i=0;i<200;i++){ctx.strokeStyle=`rgba(60,25,3,0.3)`;ctx.lineWidth=1;ctx.beginPath();const sx=Math.random()*w,sy=Math.random()*h;ctx.moveTo(sx,sy);ctx.lineTo(sx+(Math.random()-0.5)*12,sy+Math.random()*12);ctx.stroke();}});
-const maneMat=new THREE.MeshStandardMaterial({map:maneTex,roughness:1,metalness:0,side:THREE.DoubleSide});
-const noseMat=new THREE.MeshStandardMaterial({color:0xd06060,roughness:0.8});
-const eyeMat=new THREE.MeshStandardMaterial({color:0xe8b200,roughness:0.1,metalness:0.2,emissive:new THREE.Color(0x664400),emissiveIntensity:0.6});
-const pupilMat=new THREE.MeshStandardMaterial({color:0x060606,roughness:0.5});
-const body=new THREE.Mesh(new THREE.SphereGeometry(0.55,14,10),fur);body.scale.set(1.4,0.9,1.0);body.position.set(0,0.55,0);body.castShadow=true;lionGroup.add(body);
-const neck=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.26,0.38,10),fur);neck.position.set(0,0.92,0.32);neck.rotation.x=-0.35;neck.castShadow=true;lionGroup.add(neck);
-const head=new THREE.Mesh(new THREE.SphereGeometry(0.32,14,12),fur);head.scale.set(1.1,1.0,1.05);head.position.set(0,1.18,0.56);head.castShadow=true;lionGroup.add(head);
-const muzzle=new THREE.Mesh(new THREE.SphereGeometry(0.17,10,8),fur);muzzle.scale.set(1,0.7,1);muzzle.position.set(0,1.10,0.82);lionGroup.add(muzzle);
-const noseMesh=new THREE.Mesh(new THREE.SphereGeometry(0.055,8,6),noseMat);noseMesh.position.set(0,1.14,0.97);lionGroup.add(noseMesh);
-[-0.13,0.13].forEach(ex=>{
-  const eb=new THREE.Mesh(new THREE.SphereGeometry(0.065,10,8),eyeMat);eb.position.set(ex,1.26,0.78);lionGroup.add(eb);
-  const p=new THREE.Mesh(new THREE.SphereGeometry(0.035,8,6),pupilMat);p.position.set(ex,1.26,0.84);lionGroup.add(p);
-});
-[-0.25,0.25].forEach(ex=>{
-  const ear=new THREE.Mesh(new THREE.ConeGeometry(0.10,0.18,8),fur);ear.position.set(ex,1.48,0.50);ear.rotation.z=ex>0?0.3:-0.3;lionGroup.add(ear);
-});
-for(let i=0;i<18;i++){const a=(i/18)*Math.PI*2;const ms=new THREE.Mesh(new THREE.SphereGeometry(0.38+Math.random()*0.08,8,6),maneMat);ms.scale.set(0.55,1,0.55);ms.position.set(Math.cos(a)*0.28,1.05+0.1+Math.random()*0.2,0.44+Math.sin(a)*0.22);ms.castShadow=true;lionGroup.add(ms);}
-const legData=[];
-[[- 0.28,0,0.28],[0.28,0,0.28],[-0.28,0,-0.28],[0.28,0,-0.28]].forEach(([lx,ly,lz])=>{
-  const legG=new THREE.Group();
-  const upper=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.09,0.42,8),fur);upper.position.y=0;legG.add(upper);
-  const lower=new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.065,0.38,8),fur);lower.position.y=-0.40;legG.add(lower);
-  const paw=new THREE.Mesh(new THREE.SphereGeometry(0.1,8,6),fur);paw.scale.set(1.2,0.6,1.4);paw.position.set(0,-0.65,0.06);legG.add(paw);
-  legG.position.set(lx,0.55,lz);legG.castShadow=true;lionGroup.add(legG);
-  legData.push({group:legG,lz});
-});
-const tailSegs=[];
-for(let t=0;t<8;t++){const ts=new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.06-t*0.005,0.02),6,5),t<6?fur:darkFur);ts.castShadow=true;lionGroup.add(ts);tailSegs.push(ts);}
-const tuft=new THREE.Mesh(new THREE.SphereGeometry(0.1,8,7),darkFur);tuft.scale.set(0.9,1.3,0.9);lionGroup.add(tuft);
-function applyLionPose(blend,walkT){
-  legData.forEach((ld,i)=>{
-    if(ld.lz>0){ld.group.rotation.x=blend>0.5?Math.sin(walkT+(i%2)*Math.PI)*0.35:0;}
-    else{ld.group.position.y=0.55-(1-blend)*0.25;ld.group.rotation.x=(1-blend)*0.7+(blend>0.5?Math.sin(walkT+(i%2)*Math.PI)*0.35:0);ld.group.position.z=ld.lz+(1-blend)*0.18;}
-  });
-  body.position.y=0.55-(1-blend)*0.22;neck.position.y=body.position.y+0.37;head.position.y=body.position.y+0.63;muzzle.position.y=body.position.y+0.55;noseMesh.position.y=body.position.y+0.59;
-  if(blend>0.9){head.position.y+=Math.sin(walkT*2)*0.025;head.position.z=0.56+Math.sin(walkT)*0.02;}
-}
-function animateTail(t){
-  const bY=body.position.y-0.05;
-  tailSegs.forEach((ts,i)=>{const f=(i+1)/tailSegs.length;ts.position.set(Math.sin(t*2+f*Math.PI)*0.35*f*0.3,bY-f*0.2+Math.cos(t+f)*0.1*f,-0.52-f*0.45);});
-  tuft.position.set(tailSegs[7].position.x+Math.sin(t*2+1)*0.05,tailSegs[7].position.y-0.1,tailSegs[7].position.z-0.08);
-}
-let lionState='sitting',lionBlend=0,lionWalkT=0,lionPathAngle=0;
-let lionPosX=-4,lionPosZ=3,lionFaceYaw=0,playerMovedTimer=0,playerMoving=false;
-const LION_WALK_SPD=1.8,LION_TURN_SPD=1.5,lionWalkRadius=5;
-
 // ── Fly-in system ─────────────────────────────────────────────────────────────
 let flyState='free',flyT=0;const FLY_DUR=0.7;
 let homePos=new THREE.Vector3(0,0,6),homeYaw=0,homePitch=0.05;
@@ -738,22 +678,6 @@ function animate(){
     if(Date.now()-lastAct>5000&&flyState==='free')camYaw+=0.001;
     camera.rotation.order='YXZ';camera.rotation.y=camYaw;camera.rotation.x=camPitch;camera.position.set(0,1.6,0);
   }
-  // Lion AI
-  const rigMoving=ctrl.left.ax!==0||ctrl.left.ay!==0||Math.abs(ctrl.right.ax)>0.12;
-  if(rigMoving||Date.now()-lastAct<300)playerMovedTimer=0.8;
-  playerMovedTimer=Math.max(0,playerMovedTimer-dt);playerMoving=playerMovedTimer>0;
-  if(lionState==='sitting'&&playerMoving)lionState='standing_up';
-  if(lionState==='standing_up'){lionBlend=Math.min(1,lionBlend+dt*1.2);if(lionBlend>=1){lionState='walking';lionBlend=1;}}
-  if(lionState==='walking'&&!playerMoving)lionState='sitting_down';
-  if(lionState==='sitting_down'){lionBlend=Math.max(0,lionBlend-dt*1.0);if(lionBlend<=0){lionState='sitting';lionBlend=0;}}
-  if(lionState==='walking'){
-    lionWalkT+=dt*2.5;lionPathAngle+=dt*0.4;
-    const tx=Math.cos(lionPathAngle)*lionWalkRadius,tz=Math.sin(lionPathAngle)*lionWalkRadius;
-    const dx=tx-lionPosX,dz=tz-lionPosZ,dist=Math.sqrt(dx*dx+dz*dz);
-    if(dist>0.05){lionPosX+=dx/dist*LION_WALK_SPD*dt;lionPosZ+=dz/dist*LION_WALK_SPD*dt;let diff=Math.atan2(dx,dz)-lionFaceYaw;while(diff>Math.PI)diff-=Math.PI*2;while(diff<-Math.PI)diff+=Math.PI*2;lionFaceYaw+=diff*Math.min(1,LION_TURN_SPD*dt);}
-  }else{lionWalkT*=0.95;}
-  lionGroup.position.set(lionPosX,0,lionPosZ);lionGroup.rotation.y=lionFaceYaw;
-  applyLionPose(lionBlend,lionWalkT);animateTail(tick);
   // Fireflies
   fireflies.forEach(f=>{f.a+=f.speed*dt*0.4;f.light.position.x=Math.cos(f.a)*f.r;f.light.position.z=Math.sin(f.a)*f.r;f.light.position.y=f.baseY+Math.sin(tick*f.speed+f.phase)*0.6;f.light.intensity=0.4+Math.abs(Math.sin(tick*1.8+f.phase))*1.4;});
   // Firefly particles
