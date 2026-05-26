@@ -24,14 +24,9 @@ canvas{display:block;}
 #crosshair::before{width:2px;height:100%;left:50%;transform:translateX(-50%);}
 #crosshair::after{height:2px;width:100%;top:50%;transform:translateY(-50%);}
 /* Overlay */
-#overlay{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(2,8,2,0.88);backdrop-filter:blur(14px);}
-#overlay.open{display:flex;}
-#obox{background:linear-gradient(145deg,rgba(5,18,5,0.98),rgba(8,25,8,0.98));border:1px solid rgba(80,180,80,0.2);border-top:2px solid #7fff7f;border-left:2px solid rgba(100,200,100,0.35);padding:36px 40px;max-width:580px;width:94%;position:relative;max-height:82vh;overflow-y:auto;box-shadow:0 0 80px rgba(50,150,50,0.12);}
-#obox::-webkit-scrollbar{width:2px;}
-#obox::-webkit-scrollbar-thumb{background:rgba(100,220,100,0.3);}
-#otitle{font-family:'Orbitron',monospace;color:#7fff7f;font-size:12px;letter-spacing:6px;text-transform:uppercase;margin-bottom:24px;font-weight:700;padding-bottom:14px;border-bottom:1px solid rgba(80,180,80,0.15);}
-.xbtn{position:absolute;top:18px;right:18px;background:transparent;border:1px solid rgba(80,180,80,0.25);color:rgba(100,220,100,0.6);width:30px;height:30px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
-.xbtn:hover{border-color:#7fff7f;color:#7fff7f;}
+#back-btn{position:fixed;top:70px;right:24px;background:rgba(5,12,5,0.92);border:1px solid rgba(80,200,80,0.35);border-top:2px solid #7fff7f;color:#7fff7f;padding:10px 22px;font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;cursor:pointer;z-index:10;display:none;transition:all .25s;}
+#back-btn:hover{background:#7fff7f;color:#050f05;}
+#panel-hint{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);font-family:'Orbitron',monospace;font-size:9px;letter-spacing:4px;color:rgba(100,220,100,0.45);pointer-events:none;z-index:10;display:none;text-transform:uppercase;}
 .skill-row{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
 .sk-name{font-size:13px;color:rgba(160,230,160,0.8);width:110px;flex-shrink:0;letter-spacing:1px;}
 .sk-track{flex:1;height:3px;background:rgba(80,180,80,0.07);border-radius:2px;}
@@ -67,24 +62,19 @@ canvas{display:block;}
   <div class="t-role">Mechanical Engineer &nbsp;·&nbsp; CAD/CAM Trainer &nbsp;·&nbsp; Forest Portfolio</div>
 </div>
 <div id="hud">
-  <button class="hbtn" onclick="openP('skills')">Skills</button>
+  <button class="hbtn" onclick="flyState==='viewing'?closeP():openP('skills')">Skills</button>
   <div class="hdiv"></div>
-  <button class="hbtn" onclick="openP('exp')">Experience</button>
+  <button class="hbtn" onclick="flyState==='viewing'?closeP():openP('exp')">Experience</button>
   <div class="hdiv"></div>
-  <button class="hbtn" onclick="openP('certs')">Certifications</button>
+  <button class="hbtn" onclick="flyState==='viewing'?closeP():openP('certs')">Certifications</button>
   <div class="hdiv"></div>
-  <button class="hbtn" onclick="openP('edu')">Education</button>
+  <button class="hbtn" onclick="flyState==='viewing'?closeP():openP('edu')">Education</button>
 </div>
 <button id="vr-btn" onclick="enterVR()">[ ENTER VR ]</button>
 <div id="vr-status"></div>
 <div id="crosshair"></div>
-<div id="overlay">
-  <div id="obox">
-    <button class="xbtn" onclick="closeP()">✕</button>
-    <div id="otitle"></div>
-    <div id="ocontent"></div>
-  </div>
-</div>
+<button id="back-btn" onclick="closeP()">[ ← BACK ]</button>
+<div id="panel-hint">TRIGGER / CLICK TO OPEN PANEL</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -532,6 +522,7 @@ cvEl.addEventListener('click',e=>{
   if(hits.length>0){const id=hits[0].object.userData?.id||hits[0].object.parent?.userData?.id;if(id&&id!=='hero')openP(id);}
 });
 
+
 // ── WebXR ─────────────────────────────────────────────────────────────────────
 let xrSession=null, vrActive=false;
 const ctrl={left:{ax:0,ay:0,trigger:false,prevTrig:false},right:{ax:0,ay:0,trigger:false,prevTrig:false}};
@@ -647,6 +638,7 @@ function applyGamepad(dt){
     if(hits.length > 0){
       const id = hits[0].object.userData?.id || hits[0].object.parent?.userData?.id;
       if(id && id !== 'hero') openP(id);
+      else if(flyState==='viewing') closeP();
     }
   }
 }
@@ -809,9 +801,11 @@ let tick=0;
 const clock=new THREE.Clock();
 function animate(){
   const dt=Math.min(clock.getDelta(),0.05); tick+=dt;
-  readGamepads(); applyGamepad(dt);
+  readGamepads();
+  if(flyState==='free') applyGamepad(dt);
+  updateFlyCamera(dt);
   if(!vrActive){
-    if(Date.now()-lastAct>5000&&!document.getElementById('overlay').classList.contains('open'))camYaw+=0.001;
+    if(Date.now()-lastAct>5000&&flyState==='free')camYaw+=0.001;
     camera.rotation.order='YXZ'; camera.rotation.y=camYaw; camera.rotation.x=camPitch;
     camera.position.set(0,1.6,0);
   }
@@ -888,19 +882,127 @@ function animate(){
 renderer.setAnimationLoop(animate);
 initXR();
 
-// ── Panel overlay data ────────────────────────────────────────────────────────
-// Fix raycasting: assign id to panel face meshes
+// ── Panel fly-in system ───────────────────────────────────────────────────────
 panelMeshes.forEach((m,i)=>{m.userData={id:PANEL_CFG[i].id};});
 
-const PD={
-  skills:{title:'SKILLS',html:`<div>${SKS.map(([n,p])=>`<div class="skill-row"><div class="sk-name">${n}</div><div class="sk-track"><div class="sk-fill" style="width:${p*100}%"></div></div><div class="sk-pct">${Math.round(p*100)}%</div></div>`).join('')}</div>`},
-  exp:{title:'EXPERIENCE',html:`<div class="exp-card"><h3>Corporate Trainer — CAD/CAM</h3><div class="exp-org">Institute of Industrial Design, Pondicherry &nbsp;·&nbsp; 7 Years</div><ul><li>SolidWorks, CATIA V5, AutoCAD, Creo, Fusion 360, Inventor</li><li>AWS Cloud, IoT, Android Studio training sessions</li><li>BIW design, Alias Surface, Clay Modelling, Reverse Engineering</li><li>Adobe Photoshop & Excel Expert sessions</li></ul></div><div class="exp-card"><h3>Junior Engineer — AutoCAD Structural</h3><div class="exp-org">ASE Structure Design, Chennai &nbsp;·&nbsp; Feb 2021 – Jul 2022</div><ul><li>Telecom tower site drawings using AutoCAD</li><li>Structural drawing modification for upgrades</li><li>Radiation zone analysis for telecom sites</li></ul></div>`},
-  certs:{title:'CERTIFICATIONS',html:`<div>${CERTS.map(([n,i])=>`<div class="cert-row"><div class="cert-name">${n}</div><div class="cert-org">${i}</div></div>`).join('')}</div>`},
-  edu:{title:'EDUCATION & CONTACT',html:`<div>${EDUS.map(([t,s,g])=>`<div class="edu-row"><div><div class="edu-title">${t}</div><div class="edu-sub">${s}</div></div><div class="edu-grade">${g}</div></div>`).join('')}</div><div class="section-label">Contact</div><div class="contact-item"><span class="c-icon">@</span>senthilnathan148@gmail.com</div><div class="contact-item"><span class="c-icon">☏</span>+91 8220455877</div><div class="contact-item"><span class="c-icon">in</span>linkedin.com/in/Senthil-nathan</div><div class="contact-item"><span class="c-icon">⌖</span>Pondicherry, Tamil Nadu</div><div class="section-label" style="margin-top:20px">Training Modules</div><div>${['SolidWorks','CATIA V5','AutoCAD','Creo','Fusion 360','Inventor'].map(t=>`<span class="tag tag-cad">${t}</span>`).join('')}${['BIW Design','Rev. Eng.','Clay Modelling','Alias Surface'].map(t=>`<span class="tag tag-design">${t}</span>`).join('')}${['AWS Cloud','IoT','Android Studio','Photoshop','Excel'].map(t=>`<span class="tag tag-tech">${t}</span>`).join('')}</div>`}
-};
-function openP(id){const d=PD[id];if(!d)return;document.getElementById('otitle').textContent=d.title;document.getElementById('ocontent').innerHTML=d.html;document.getElementById('overlay').classList.add('open');}
-function closeP(){document.getElementById('overlay').classList.remove('open');}
-document.getElementById('overlay').addEventListener('click',e=>{if(e.target===document.getElementById('overlay'))closeP();});
+// Camera fly state
+let flyState    = 'free';   // 'free' | 'flying_in' | 'viewing' | 'flying_out'
+let flyT        = 0;        // 0→1 tween progress
+const FLY_DUR   = 0.7;      // seconds to fly in/out
+
+// Saved "home" position to return to
+let homePos     = new THREE.Vector3(0,0,6);
+let homeYaw     = 0;
+let homePitch   = 0.06;
+
+// Target panel data
+let targetPanelCfg = null;
+
+// Compute camera position standing in front of a panel
+function getPanelViewPos(pd){
+  // Stand 1.8 units in front of the panel face
+  const dist = 1.8;
+  // Panel faces along -Z in local space; rotate by panel's Y rotation
+  const ry   = pd.rot[1];
+  return {
+    x: pd.pos[0] + Math.sin(ry) * dist,
+    y: 0, // rig Y (camera is at 1.6 inside rig)
+    z: pd.pos[2] + Math.cos(ry) * dist,
+    yaw: ry + Math.PI  // face the panel (opposite direction)
+  };
+}
+
+// Easing
+function easeInOut(t){ return t<0.5 ? 2*t*t : -1+(4-2*t)*t; }
+
+// Scale panels: normal=1, focused=1 (we fly camera, not scale panel)
+// But glow up the focused panel
+function highlightPanel(id){
+  PANEL_CFG.forEach((pd,i)=>{
+    const grp = scene.children.find(c=>c.userData&&c.userData.id===pd.id);
+    if(!grp) return;
+    const isFocused = pd.id === id;
+    // Boost emissive on focused panel's meshes
+    grp.children.forEach(child=>{
+      if(child.material){
+        child.material.emissiveIntensity = isFocused ? 0.45 : 0.12;
+      }
+    });
+  });
+}
+
+function openP(id){
+  if(flyState !== 'free') return;
+  targetPanelCfg = PANEL_CFG.find(p=>p.id===id);
+  if(!targetPanelCfg) return;
+
+  // Save home
+  homePos.set(cameraRig.position.x, cameraRig.position.y, cameraRig.position.z);
+  homeYaw   = vrActive ? cameraRig.rotation.y : camYaw;
+  homePitch = camPitch;
+
+  flyState = 'flying_in';
+  flyT     = 0;
+  document.getElementById('back-btn').style.display = 'block';
+  document.getElementById('panel-hint').style.display = 'none';
+  highlightPanel(id);
+  lastAct = Date.now();
+}
+
+function closeP(){
+  if(flyState !== 'viewing') return;
+  flyState = 'flying_out';
+  flyT     = 0;
+  document.getElementById('back-btn').style.display = 'none';
+  highlightPanel(null);
+}
+
+// Call this in animate() each frame
+function updateFlyCamera(dt){
+  if(flyState === 'free') return;
+
+  flyT = Math.min(1, flyT + dt / FLY_DUR);
+  const e = easeInOut(flyT);
+
+  const target = getPanelViewPos(targetPanelCfg);
+
+  if(flyState === 'flying_in'){
+    // Lerp rig position toward panel view pos
+    cameraRig.position.x = homePos.x + (target.x - homePos.x) * e;
+    cameraRig.position.z = homePos.z + (target.z - homePos.z) * e;
+    // Lerp yaw toward panel
+    let dyaw = target.yaw - homeYaw;
+    while(dyaw >  Math.PI) dyaw -= Math.PI*2;
+    while(dyaw < -Math.PI) dyaw += Math.PI*2;
+    const newYaw = homeYaw + dyaw * e;
+    if(vrActive) cameraRig.rotation.y = newYaw;
+    else         camYaw = newYaw;
+    // Level pitch
+    camPitch = homePitch + (0 - homePitch) * e;
+    if(flyT >= 1) flyState = 'viewing';
+  }
+
+  if(flyState === 'flying_out'){
+    // Lerp back home
+    const target2 = getPanelViewPos(targetPanelCfg);
+    cameraRig.position.x = target2.x + (homePos.x - target2.x) * e;
+    cameraRig.position.z = target2.z + (homePos.z - target2.z) * e;
+    let dyaw = homeYaw - target2.yaw;
+    while(dyaw >  Math.PI) dyaw -= Math.PI*2;
+    while(dyaw < -Math.PI) dyaw += Math.PI*2;
+    const newYaw = target2.yaw + dyaw * e;
+    if(vrActive) cameraRig.rotation.y = newYaw;
+    else         camYaw = newYaw;
+    camPitch = 0 + (homePitch - 0) * e;
+    if(flyT >= 1){ flyState = 'free'; targetPanelCfg = null; }
+  }
+}
+
+// Keyboard ESC to go back
+window.addEventListener('keydown', e=>{ if(e.key==='Escape') closeP(); });
+
+// Show hint after idle
+setTimeout(()=>{ if(flyState==='free') document.getElementById('panel-hint').style.display='block'; }, 3000);
 </script>
 </body>
 </html>
